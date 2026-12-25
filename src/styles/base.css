@@ -1,0 +1,67 @@
+/* Minimal reset + document defaults. Only element selectors live here. */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+* {
+	margin: 0;
+}
+
+:where(body, div, section, article, header, footer, nav, main, aside, h1, h2, h3, h4, h5, h6, p, ul, ol, li, figure, blockquote, fieldset, form, label, legend) {
+	padding: 0;
+	border: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--font-heading);
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: 1.2;
+}
+
+h1,
+h2 {
+	font-weight: 700;
+}
+
+ul,
+ol {
+	list-style: none;
+}
+
+img,
+picture {
+	display: block;
+	max-width: 100%;
+}
+
+input,
+button,
+select,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+
+body {
+	font-family: var(--font-body);
+	line-height: var(--line-height-base);
+	color: var(--color-primary);
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Third-party overrides (via their own custom properties, so load order does not matter) */
+:root {
+	--swiper-navigation-color: var(--color-text);
+}

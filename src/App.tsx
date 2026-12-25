@@ -7,8 +7,6 @@ import { CatEditPage } from "./pages/DashboardPage/CatEditPage/CatEditPage";
 import { TaskEditPage } from "./pages/DashboardPage/TaskEditPage/TaskEditPage";
 import { HomePage } from "./pages/HomePage/HomePage";
 import { AdoptPage } from "./pages/Adopt/Adopt";
-import "./styles/global.scss";
-import "./styles/globals.css";
 import { CatEditFormContextProvider } from "@contexts/CatFormContext";
 import MainLayout from "./layouts/MainLayout";
 import { AuthContext } from "@contexts/auth/AuthContext";

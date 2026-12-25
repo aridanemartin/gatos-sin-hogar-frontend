@@ -1,0 +1,66 @@
+/*
+ * Design tokens: the single source of truth for colours, typography,
+ * spacing and radii. Components must use these instead of literal values.
+ *
+ * Breakpoints (custom properties cannot be used inside media queries,
+ * so write them literally):
+ *   mobile  -> (width < 768px)
+ *   desktop -> (width < 1200px) for the content max-width edge
+ */
+:root {
+	/* Colours */
+	--color-primary: #29293b;
+	--color-text: #444360;
+	--color-text-muted: #7b7a92;
+	--color-border: #d9d9d9;
+	--color-surface: #eaeaea;
+	--color-white: #ffffff;
+	--color-overlay: rgb(0 0 0 / 0.5);
+
+	/* Typography */
+	--font-heading: "DM Sans", sans-serif;
+	--font-body: "Red Hat Display", sans-serif;
+
+	--font-size-xs: 0.75rem;
+	--font-size-s: 1rem;
+	--font-size-m: 1.25rem;
+	--font-size-l: 1.5rem;
+	--font-size-xl: 2rem;
+	--font-size-xxl: 2.5rem;
+
+	--line-height-base: 1.5;
+
+	/* Spacing */
+	--space-xs: 0.5rem;
+	--space-s: 0.75rem;
+	--space-m: 1rem;
+	--space-l: 2rem;
+	--space-xl: 3rem;
+
+	/* Radii */
+	--radius-s: 0.5rem;
+	--radius-m: 0.75rem;
+	--radius-l: 1.5rem;
+	--radius-xl: 2rem;
+
+	/* Layout */
+	--content-max-width: 1200px;
+
+	/* Legacy aliases: removed once every file uses the names above. */
+	--main-blue: var(--color-primary);
+	--dark-gray: var(--color-text);
+	--gray: var(--color-text-muted);
+	--soft-gray: var(--color-border);
+	--card-background-gray: var(--color-surface);
+	--font-dm-sans: var(--font-heading);
+	--font-red-hat-display: var(--font-body);
+	--between-input-sections: 50px;
+	--section-spacing-m: var(--space-m);
+	--desktop-default-title-padding: var(--space-m);
+	--card-border-radius: var(--radius-l);
+	--card-padding: 1.5rem;
+	--padding-s: var(--space-s);
+	--padding-m: var(--space-m);
+	--padding-section-spacing-desktop: var(--space-xl);
+	--border-radius-xl: var(--radius-xl);
+}
