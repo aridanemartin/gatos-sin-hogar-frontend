@@ -47,7 +47,7 @@ export const AdoptPage = () => {
 	useEffect(() => {
 		async function fetchCats() {
 			const response = await fetch(
-				`http://localhost:7000/cats/?pageSize=${pagination.itemsPerPage}&page=${pagination.currentPage}`,
+				`${import.meta.env.VITE_BACKEND_BASE_URL}/cats/?pageSize=${pagination.itemsPerPage}&page=${pagination.currentPage}`,
 			);
 			const { data: cats, pagination: paginationObj } = await response.json();
 			setCats(cats);

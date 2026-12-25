@@ -14,7 +14,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
 	const checkAuth = async () => {
 		try {
-			const response = await fetch("http://localhost:7000/auth/me", {
+			const response = await fetch(`${import.meta.env.VITE_BACKEND_BASE_URL}/auth/me`, {
 				credentials: "include",
 			});
 			const data = await response.json();

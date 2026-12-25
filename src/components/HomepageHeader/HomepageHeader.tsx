@@ -5,7 +5,7 @@ export const HomepageHeader = () => {
   const handleLogin = async (googleResponse) => {
     const token = googleResponse.credential;
 
-    const res = await fetch('http://localhost:7000/auth/google', {
+    const res = await fetch(`${import.meta.env.VITE_BACKEND_BASE_URL}/auth/google`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
