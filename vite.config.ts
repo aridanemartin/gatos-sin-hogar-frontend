@@ -8,10 +8,6 @@ export default defineConfig({
 	resolve: {
 		alias: [
 			{
-				find: "@sass",
-				replacement: path.resolve(__dirname, "src/styles/sass"),
-			},
-			{
 				find: "@components",
 				replacement: path.resolve(__dirname, "src/components/"),
 			},

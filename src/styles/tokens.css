@@ -45,22 +45,4 @@
 
 	/* Layout */
 	--content-max-width: 1200px;
-
-	/* Legacy aliases: removed once every file uses the names above. */
-	--main-blue: var(--color-primary);
-	--dark-gray: var(--color-text);
-	--gray: var(--color-text-muted);
-	--soft-gray: var(--color-border);
-	--card-background-gray: var(--color-surface);
-	--font-dm-sans: var(--font-heading);
-	--font-red-hat-display: var(--font-body);
-	--between-input-sections: 50px;
-	--section-spacing-m: var(--space-m);
-	--desktop-default-title-padding: var(--space-m);
-	--card-border-radius: var(--radius-l);
-	--card-padding: 1.5rem;
-	--padding-s: var(--space-s);
-	--padding-m: var(--space-m);
-	--padding-section-spacing-desktop: var(--space-xl);
-	--border-radius-xl: var(--radius-xl);
 }
