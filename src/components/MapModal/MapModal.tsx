@@ -6,7 +6,7 @@ import type { LatLngExpression, LatLngLiteral } from "leaflet";
 import { useState } from "react";
 import type { CatLocation } from "@interfaces/CatForm";
 import { UseDefaultCatLocation } from "@hooks/UseDefaultCatLocation";
-import "./MapModal.scss";
+import styles from "./MapModal.module.css";
 import type { Map as LeafletMap } from "leaflet";
 import { AddLocationForm } from "@components/AddLocationForm/AddLocationForm";
 
@@ -46,8 +46,8 @@ export const MapModal = ({
 	}, [defaultLocation]);
 
 	return (
-		<Modal className="mapModal" ref={locationsModalRef} closeModal={closeModal}>
-			<div className="mapModal__content">
+		<Modal className={styles.mapModal} ref={locationsModalRef} closeModal={closeModal}>
+			<div className={styles.content}>
 				<MapWidget
 					mapPosition={currentMapPosition}
 					handleMapPosition={handleMapPosition}

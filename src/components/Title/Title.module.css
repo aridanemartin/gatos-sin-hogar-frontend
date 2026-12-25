@@ -1,0 +1,8 @@
+.title {
+	padding: var(--space-m);
+	color: var(--color-primary);
+}
+
+.h1 {
+	font-size: var(--font-size-l);
+}

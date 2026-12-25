@@ -1,19 +1,18 @@
-import "./Title.scss";
+import type { ReactNode } from "react";
+import styles from "./Title.module.css";
 import type { TitleVariant } from "./Title.types";
 
 interface TitleProps {
 	variant: TitleVariant;
-	children: React.ReactNode;
+	children: ReactNode;
 	className?: string;
 }
 
-export const Title: React.FC<TitleProps> = ({
-	variant,
-	className,
-	children,
-}) => {
+export const Title = ({ variant, className, children }: TitleProps) => {
 	const Tag = variant;
-	return (
-		<Tag className={`titleComponent ${variant} ${className}`}>{children}</Tag>
-	);
+	const classes = [styles.title, styles[variant], className]
+		.filter(Boolean)
+		.join(" ");
+
+	return <Tag className={classes}>{children}</Tag>;
 };

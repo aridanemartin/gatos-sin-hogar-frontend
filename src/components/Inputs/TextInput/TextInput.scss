@@ -1,9 +1,0 @@
-@use '@sass' as *;
-
-.textInput {
-  @include formInputStyles;
-
-  &__fullWidth {
-    width: 100%;
-  }
-}

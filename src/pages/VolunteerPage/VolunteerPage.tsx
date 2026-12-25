@@ -19,7 +19,6 @@ export const VolunteerPage = () => {
 				imageSrc={volunteersImageSrc}
 				imageAlt="Volunteer"
 				imagePosition="right"
-				imagePositionBreakpoint={200}
 			>
 				<h2 className="title">
 					Llenamos las barrigas, <br />
@@ -42,7 +41,6 @@ export const VolunteerPage = () => {
 				<Button
 					onClick={() => {}}
 					text="¡Quiero ser voluntario!"
-					className="override"
 				/>
 			</section>
 

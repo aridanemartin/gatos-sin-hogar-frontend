@@ -1,0 +1,18 @@
+.errorScreen {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: var(--space-m);
+	min-height: 100vh;
+	text-align: center;
+}
+
+.errorCode {
+	font-size: var(--font-size-xxl);
+	font-weight: 700;
+}
+
+.message {
+	padding-bottom: var(--space-m);
+}

@@ -14,7 +14,8 @@ import { environment } from "@consts/environments";
 import UseToast from "@hooks/UseToast";
 import { ZodError, type typeToFlattenedError } from "zod";
 import { EventsContext } from "@contexts/EventsContext";
-import "./AddLocationForm.scss";
+import styles from "./AddLocationForm.module.css";
+import { Button } from "@components/Button/Button";
 
 export const AddLocationForm = ({ coords }: { coords: LatLngLiteral }) => {
 	const { baseUrl } = environment;
@@ -81,25 +82,25 @@ export const AddLocationForm = ({ coords }: { coords: LatLngLiteral }) => {
 	}
 
 	return (
-		<div className="addLocationForm">
+		<div className={styles.addLocationForm}>
 			<h2>Añadir Nueva Localización</h2>
-			<section className="addLocationForm__formSection">
-				<article className="addLocationForm__nameSection">
-					<label className="addLocationForm__label" htmlFor="name">
+			<section className={styles.fields}>
+				<article className={styles.nameField}>
+					<label className={styles.label} htmlFor="name">
 						Nombre
 					</label>
 					<textarea
-						className="addLocationForm__input"
+						className={styles.textarea}
 						id="name"
 						name="name"
 						placeholder="Nombre de la localización"
 						onChange={handleChangeInput}
 					/>
 				</article>
-				<article className="addLocationForm__descriptionSection">
-					<label className="addLocationForm__label" htmlFor="description">Descripción</label>
+				<article className={styles.descriptionField}>
+					<label className={styles.label} htmlFor="description">Descripción</label>
 					<textarea
-						className="addLocationForm__textarea"
+						className={styles.textarea}
 						id="description"
 						name="description"
 						placeholder="Descripción de la localización"
@@ -107,13 +108,12 @@ export const AddLocationForm = ({ coords }: { coords: LatLngLiteral }) => {
 					/>
 				</article>
 			</section>
-			<button
-				type="button"
-				className="addLocationForm__button"
+			<Button
+				variant="primary"
+				className={styles.submit}
+				text="Añadir Localización"
 				onClick={handleAddLocationFormSubmit}
-			>
-				Añadir Localización
-			</button>
+			/>
 		</div>
 	);
 };

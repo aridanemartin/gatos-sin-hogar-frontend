@@ -5,7 +5,7 @@ import {
 	useEffect,
 	useState,
 } from "react";
-import "./ImageInput.scss";
+import styles from "./ImageInput.module.css";
 import { CatIcon } from "@assets/icons/svg/CatIcon";
 
 export const ImageInput = forwardRef(function ImageInput(
@@ -65,14 +65,14 @@ export const ImageInput = forwardRef(function ImageInput(
 	};
 
 	return (
-		<div className="imageInput">
-			<label className="imageInput__label" htmlFor={name}>
+		<div>
+			<label htmlFor={name}>
 				{label}
 
-				<div className="imageInput__preview">{renderPreviewImage()}</div>
+				<div className={styles.preview}>{renderPreviewImage()}</div>
 			</label>
-			<div className="imageInput__buttons">
-				<div className="imageInput__input">
+			<div>
+				<div className={styles.fileInput}>
 					<label htmlFor="file">Añadir imagen +</label>
 					<input
 						id="file"

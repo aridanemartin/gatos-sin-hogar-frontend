@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import "./ErrorScreen.scss";
+import styles from "./ErrorScreen.module.css";
+import { Button } from "@components/Button/Button";
 import catNotFoundImage from "@assets/icons/catNotFound.webp";
 import { useNavigate } from "react-router";
 
@@ -24,26 +25,14 @@ export const ErrorScreen = ({
 		if (button) {
 			return button;
 		}
-		return (
-			<button
-				type="button"
-				className="errorScreen__button"
-				onClick={handleGoHome}
-			>
-				Volver al inicio
-			</button>
-		);
+		return <Button variant="primary" text="Volver al inicio" onClick={handleGoHome} />;
 	};
 
 	return (
-		<div className="errorScreen">
-			<img
-				src={catNotFoundImage}
-				alt="Error Cat Not Found"
-				className="errorScreen__image"
-			/>
-			{errorCode && <p className="errorScreen__errorCode">{errorCode}</p>}
-			<p className="errorScreen__message">{errorMessage}</p>
+		<div className={styles.errorScreen}>
+			<img src={catNotFoundImage} alt="Gato desconcertado" />
+			{errorCode && <p className={styles.errorCode}>{errorCode}</p>}
+			<p className={styles.message}>{errorMessage}</p>
 			{renderButton()}
 		</div>
 	);

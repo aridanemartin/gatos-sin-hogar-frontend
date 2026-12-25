@@ -1,5 +1,5 @@
 import { forwardRef, useState, type Ref, type ChangeEvent, useEffect } from 'react';
-import './SelectInput.scss';
+import field from '../field.module.css';
 
 interface SelectInputProps {
   name: string;
@@ -8,6 +8,7 @@ interface SelectInputProps {
   isBooleanSelect?: boolean;
   hasEnumeratedOptions?: boolean;
   defaultValue?: string;
+  className?: string;
 }
 
 interface SelectInputOption {
@@ -22,7 +23,8 @@ export const SelectInput = forwardRef(function SelectInput(
     options = [],
     isBooleanSelect = false,
     hasEnumeratedOptions = false,
-    defaultValue = ''
+    defaultValue = '',
+    className
   }: SelectInputProps,
   ref: Ref<HTMLSelectElement>
 ) {
@@ -68,9 +70,9 @@ export const SelectInput = forwardRef(function SelectInput(
   };
 
   return (
-    <div className="selectInput">
-      <label htmlFor={name}>{label}</label>
-      <select name={name} onChange={handleChange} ref={ref} value={value}>
+    <div className={[field.field, className].filter(Boolean).join(" ")}>
+      <label className={field.label} htmlFor={name}>{label}</label>
+      <select id={name} className={field.control} name={name} onChange={handleChange} ref={ref} value={value}>
         {renderOptions()}
       </select>
     </div>

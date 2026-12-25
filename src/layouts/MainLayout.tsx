@@ -1,7 +1,7 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
 import "./MainLayout.scss";
 import gatosSinHogarNavLogo from "@assets/logos/navLogo.png";
-import { Button, ButtonType } from "@components/Button/Button";
+import { Button } from "@components/Button/Button";
 
 const MainLayout = () => {
 	return (
@@ -25,7 +25,6 @@ const MainLayout = () => {
 							</li>
 						</ul>
 						<Button
-							buttonType={ButtonType.PRIMARY}
 							text="Login"
 							onClick={() => console.log("Adopt button clicked")}
 						/>

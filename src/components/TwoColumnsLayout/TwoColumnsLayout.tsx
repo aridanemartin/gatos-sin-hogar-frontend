@@ -1,5 +1,5 @@
-import { ReactNode } from "react";
-import "./TwoColumnsLayout.css";
+import type { ReactNode } from "react";
+import styles from "./TwoColumnsLayout.module.css";
 
 interface TwoColumnsLayoutProps {
 	leftColumnContent: ReactNode;
@@ -12,10 +12,12 @@ export const TwoColumnsLayout = ({
 	rightColumnContent,
 	className,
 }: TwoColumnsLayoutProps) => {
+	const classes = [styles.twoColumnsLayout, className].filter(Boolean).join(" ");
+
 	return (
-		<div className={`twoColumnsLayout${className ? ` ${className}` : ""}`}>
-			<div className="twoColumnsLayout__column">{leftColumnContent}</div>
-			<div className="twoColumnsLayout__column">{rightColumnContent}</div>
+		<div className={classes}>
+			<div>{leftColumnContent}</div>
+			<div>{rightColumnContent}</div>
 		</div>
 	);
 };

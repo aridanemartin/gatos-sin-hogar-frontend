@@ -1,4 +1,4 @@
-import './HomepageHeader.scss';
+import styles from './HomepageHeader.module.css';
 import { GoogleLogin, GoogleOAuthProvider } from '@react-oauth/google';
 
 export const HomepageHeader = () => {
@@ -20,12 +20,12 @@ export const HomepageHeader = () => {
   };
 
   return (
-    <header className="homepageHeader">
-      <div className="homepageHeader__buttonSection">
+    <header className={styles.homepageHeader}>
+      <div>
         <button>Hazte voluntario</button>
         <button>Ayúdanos con una donación</button>
       </div>
-      <div className="homepageHeader__image">
+      <div className={styles.image}>
         <img src="https://via.placeholder.com/150" alt="homepage-header" />
       </div>
       <div>

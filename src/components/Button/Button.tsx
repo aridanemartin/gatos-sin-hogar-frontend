@@ -1,23 +1,31 @@
-import "./Button.css";
+import type { MouseEvent } from "react";
+import styles from "./Button.module.css";
 
-export enum ButtonType {
-	PRIMARY = "primary",
-	SECONDARY = "secondary",
-	TERTIARY = "tertiary",
-}
+export type ButtonVariant = "primary" | "secondary" | "tertiary";
 
 interface ButtonProps {
 	text: string;
-	onClick: () => void;
-	buttonType?: ButtonType;
-	variant?: "primary" | "secondary" | "tertiary";
+	onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
+	variant?: ButtonVariant;
+	type?: "button" | "submit" | "reset";
+	disabled?: boolean;
 	className?: string;
 }
 
-export const Button = ({ text, onClick, buttonType, variant, className }: ButtonProps) => {
-	const variantClass = variant ?? buttonType ?? ButtonType.PRIMARY;
+export const Button = ({
+	text,
+	onClick,
+	variant = "secondary",
+	type = "button",
+	disabled,
+	className,
+}: ButtonProps) => {
+	const classes = [styles.button, styles[variant], className]
+		.filter(Boolean)
+		.join(" ");
+
 	return (
-		<button type="button" className={`button ${variantClass}${className ? ` ${className}` : ""}`} onClick={onClick}>
+		<button type={type} className={classes} onClick={onClick} disabled={disabled}>
 			{text}
 		</button>
 	);

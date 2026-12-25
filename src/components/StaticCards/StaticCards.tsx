@@ -1,4 +1,4 @@
-import "./StaticCards.css";
+import styles from "./StaticCards.module.css";
 import { FeederIcon } from "@assets/icons/svg/FeederIcon";
 import { CrossIcon } from "@assets/icons/svg/CrossIcon";
 import { ShopIcon } from "@assets/icons/svg/ShopIcon";
@@ -26,20 +26,16 @@ const cardsInfo = [
 
 export const StaticCards = () => {
 	return (
-		<section>
-			<div className="staticCards">
-				{cardsInfo.map((card) => (
-					<div className="staticCard" key={card.title}>
-						<div className="content">
-							<div className="icon">
-								<card.iconSrc />
-							</div>
-							<h2 className="title">{card.title}</h2>
-							<p className="description">{card.description}</p>
-						</div>
+		<section className={styles.staticCards}>
+			{cardsInfo.map((card) => (
+				<article className={styles.card} key={card.title}>
+					<div className={styles.icon}>
+						<card.iconSrc />
 					</div>
-				))}
-			</div>
+					<h2 className={styles.title}>{card.title}</h2>
+					<p>{card.description}</p>
+				</article>
+			))}
 		</section>
 	);
 };

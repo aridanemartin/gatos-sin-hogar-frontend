@@ -14,7 +14,6 @@ export const HomePage = () => {
 				imageSrc={portadaImgSrc}
 				imageAlt="Volunteer"
 				imagePosition="right"
-				imagePositionBreakpoint={200}
 			>
 				<h1 className="title">
 					<strong>
@@ -27,14 +26,10 @@ export const HomePage = () => {
 				<div className="buttonsWrapper">
 					<Button
 						text="hazte voluntario"
-						className="button"
-						variant="primary"
 						onClick={() => {}}
 					/>
 					<Button
 						text="Ayuda con una donación"
-						className="button"
-						variant="tertiary"
 						onClick={() => {}}
 					/>
 				</div>

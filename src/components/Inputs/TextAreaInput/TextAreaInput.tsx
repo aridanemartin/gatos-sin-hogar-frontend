@@ -1,5 +1,6 @@
 import { forwardRef, type Ref, type ChangeEvent, useState, useEffect } from 'react';
-import './TextAreaInput.scss';
+import field from '../field.module.css';
+import styles from './TextAreaInput.module.css';
 
 interface TextAreaInputProps {
   name: string;
@@ -8,6 +9,7 @@ interface TextAreaInputProps {
   defaultValue?: string;
   error?: string;
   numberOfRows?: number;
+  className?: string;
 }
 
 export const TextAreaInput = forwardRef(function TextAreaInput(
@@ -17,7 +19,8 @@ export const TextAreaInput = forwardRef(function TextAreaInput(
     placeholder,
     error,
     defaultValue = '',
-    numberOfRows = 2
+    numberOfRows = 2,
+    className
   }: TextAreaInputProps,
   ref: Ref<HTMLTextAreaElement>
 ) {
@@ -33,17 +36,19 @@ export const TextAreaInput = forwardRef(function TextAreaInput(
   };
 
   return (
-    <div className="textAreaInput">
-      <label htmlFor={name}>{label}</label>
+    <div className={[field.field, field.fullWidth, className].filter(Boolean).join(" ")}>
+      <label className={field.label} htmlFor={name}>{label}</label>
       <textarea
+        id={name}
+        className={`${field.control} ${styles.textarea}`}
         name={name}
         ref={ref}
         placeholder={placeholder}
         value={value}
         onChange={handleChange}
-        style={{ height: `${numberOfRows * 1.5}rem` }}
+        style={{ height: `calc(${numberOfRows * 1.5}rem + 2 * var(--space-m) + 2px)` }}
       />
-      {error && <p>{error}</p>}
+      {error && <p className={field.error}>{error}</p>}
     </div>
   );
 });

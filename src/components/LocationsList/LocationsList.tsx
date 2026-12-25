@@ -1,5 +1,5 @@
 import type { LatLngExpression, Map as LeafletMapType } from 'leaflet';
-import './LocationList.scss';
+import styles from './LocationsList.module.css';
 import { type RefObject, useContext } from 'react';
 import { CatEditFormContext } from '@contexts/CatFormContext';
 
@@ -46,11 +46,11 @@ export const LocationsList = ({
   return (
     <>
       <h2>Localizaciones:</h2>
-      <ul className="locationList">
+      <ul className={styles.list}>
         {data.map((location) => {
           return (
             <li
-              className="locationList__item"
+              className={styles.item}
               onClick={() => handleClick([location.x_coord, location.y_coord])}
               key={location.id}
             >

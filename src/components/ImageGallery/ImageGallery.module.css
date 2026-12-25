@@ -1,0 +1,24 @@
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	gap: 10px;
+}
+
+.pagination {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+	margin-block: 20px;
+}
+
+.pageButton {
+	height: 3rem;
+	border: none;
+	background-color: transparent;
+
+	&:disabled {
+		cursor: not-allowed;
+		opacity: 0.1;
+	}
+}

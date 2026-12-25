@@ -1,0 +1,4 @@
+.textarea {
+	padding: var(--space-m);
+	resize: none;
+}

@@ -1,15 +1,16 @@
 import { forwardRef, useState, type Ref, type ChangeEvent, useEffect } from 'react';
-import './DateInput.scss';
+import field from '../field.module.css';
 
 interface DateInputProps {
   name: string;
   label: string;
   defaultValue?: string;
   error?: boolean;
+  className?: string;
 }
 
 export const DateInput = forwardRef(function DateInput(
-  { name, label, defaultValue = '', error = false }: DateInputProps,
+  { name, label, defaultValue = '', error = false, className }: DateInputProps,
   ref: Ref<HTMLInputElement>
 ) {
   const [value, setValue] = useState(defaultValue);
@@ -28,9 +29,11 @@ export const DateInput = forwardRef(function DateInput(
   };
 
   return (
-    <div className="dateInput">
-      <label htmlFor={name}>{label}</label>
+    <div className={[field.field, className].filter(Boolean).join(" ")}>
+      <label className={field.label} htmlFor={name}>{label}</label>
       <input
+        id={name}
+        className={field.control}
         name={name}
         onChange={handleChange}
         type="date"
@@ -38,7 +41,7 @@ export const DateInput = forwardRef(function DateInput(
         value={value}
         max={maxDate}
       />
-      {error && <p>Inserte una fecha</p>}
+      {error && <p className={field.error}>Inserte una fecha</p>}
     </div>
   );
 });

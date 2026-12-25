@@ -1,5 +1,5 @@
 import { GalleryItem } from '@components/GalleryItem/GalleryItem';
-import './ImageGallery.scss';
+import styles from './ImageGallery.module.css';
 import { useNavigate } from 'react-router';
 import { ArrowRightIcon } from '@assets/icons/svg/ArrowRightIcon';
 import { ArrowLeftIcon } from '@assets/icons/svg/ArrowLeftIcon';
@@ -40,7 +40,7 @@ export const ImageGallery = ({
 
   return (
     <>
-      <div className="imageGallery">
+      <div className={styles.grid}>
         {items.map((item) => {
           return (
             <GalleryItem
@@ -53,9 +53,10 @@ export const ImageGallery = ({
           );
         })}
       </div>
-      <div className="imageGallery__buttons">
+      <div className={styles.pagination}>
         <button
-          className="imageGallery__prevButton"
+          type="button"
+          className={styles.pageButton}
           onClick={fetchPrevPage}
           disabled={isFirstPage}
         >
@@ -67,7 +68,8 @@ export const ImageGallery = ({
         </span>
 
         <button
-          className="imageGallery__nextButton"
+          type="button"
+          className={styles.pageButton}
           onClick={fetchNextPage}
           disabled={isLastPage}
         >

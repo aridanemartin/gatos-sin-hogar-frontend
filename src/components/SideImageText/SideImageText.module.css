@@ -1,0 +1,58 @@
+.sideImageText {
+	display: flex;
+	align-items: center;
+	gap: var(--space-l);
+	width: 100%;
+}
+
+.imageLeft {
+	flex-direction: row;
+}
+
+.imageRight {
+	flex-direction: row-reverse;
+}
+
+.imageTop {
+	flex-direction: column;
+}
+
+.image {
+	width: 50%;
+	object-fit: cover;
+}
+
+.imageLeft .image,
+.imageRight .image {
+	aspect-ratio: 16 / 9;
+}
+
+.rounded {
+	border-radius: var(--radius-l);
+}
+
+.textContainer {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	justify-content: center;
+	gap: var(--space-m);
+}
+
+.imageTop .textContainer {
+	align-self: stretch;
+}
+
+@media (width < 768px) {
+	.sideImageText {
+		flex-direction: column-reverse;
+	}
+
+	.imageTop {
+		flex-direction: column;
+	}
+
+	.image {
+		width: 100%;
+	}
+}

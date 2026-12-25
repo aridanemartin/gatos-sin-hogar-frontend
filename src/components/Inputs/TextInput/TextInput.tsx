@@ -1,5 +1,5 @@
 import { forwardRef, useState, type ChangeEvent, type Ref, useEffect } from 'react';
-import './TextInput.scss';
+import field from '../field.module.css';
 
 interface TextInputProps {
   name: string;
@@ -8,6 +8,7 @@ interface TextInputProps {
   defaultValue?: string;
   error?: string;
   isFullWidth?: boolean;
+  className?: string;
 }
 
 export const TextInput = forwardRef(function TextInput(
@@ -17,7 +18,8 @@ export const TextInput = forwardRef(function TextInput(
     placeholder,
     defaultValue = '',
     error,
-    isFullWidth
+    isFullWidth,
+    className
   }: TextInputProps,
   ref: Ref<HTMLInputElement>
 ) {
@@ -33,16 +35,18 @@ export const TextInput = forwardRef(function TextInput(
   };
 
   return (
-    <div className={`textInput ${isFullWidth ? 'textInput__fullWidth' : ''}`}>
-      <label htmlFor={name}>{label}</label>
+    <div className={[field.field, isFullWidth && field.fullWidth, className].filter(Boolean).join(" ")}>
+      <label className={field.label} htmlFor={name}>{label}</label>
       <input
+        id={name}
+        className={field.control}
         name={name}
         onChange={handleChange}
         ref={ref}
         placeholder={placeholder}
         value={value}
       />
-      {error && <p>{error}</p>}
+      {error && <p className={field.error}>{error}</p>}
     </div>
   );
 });

@@ -1,0 +1,41 @@
+.addLocationForm {
+	display: flex;
+	flex-direction: column;
+	margin: 15px 0;
+}
+
+.fields {
+	display: flex;
+	align-items: center;
+	width: 100%;
+}
+
+.nameField,
+.descriptionField {
+	display: flex;
+	flex-direction: column;
+	padding: 0 var(--space-xs);
+}
+
+.nameField {
+	width: 30%;
+}
+
+.descriptionField {
+	flex: 1;
+}
+
+.label {
+	margin-bottom: var(--space-m);
+	font-size: var(--font-size-s);
+	font-weight: 700;
+}
+
+.textarea {
+	height: 3rem;
+}
+
+.submit {
+	align-self: flex-start;
+	margin: var(--space-m) 0;
+}

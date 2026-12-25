@@ -1,7 +1,7 @@
 .twoColumnsLayout {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 2rem;
+	gap: var(--space-l);
 	width: 100%;
 }
 
