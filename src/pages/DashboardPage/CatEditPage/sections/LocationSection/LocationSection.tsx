@@ -2,17 +2,20 @@ import { MapWidget } from "@components/MapWidget/MapWidget";
 import { MapModal } from "@components/MapModal/MapModal";
 import type { CatLocation } from "@interfaces/CatForm";
 import { type MouseEvent, useState } from "react";
+import { Button } from "@components/Button/Button";
 
 interface LocationSectionProps {
 	locations: CatLocation[];
 	catLocationId: number | null;
 	catId?: string;
+	className?: string;
 }
 
 export const LocationSection = ({
 	locations,
 	catLocationId,
 	catId,
+	className,
 }: LocationSectionProps) => {
 	const [modalOpen, setModalOpen] = useState(false);
 
@@ -34,7 +37,7 @@ export const LocationSection = ({
 	};
 
 	return (
-		<section className="catPage__locationSection">
+		<section className={className}>
 			<h2>Localización:</h2>
 			{selectedLocation?.name ?? "Localización desconocida"}
 
@@ -46,9 +49,7 @@ export const LocationSection = ({
 					styles={{ zIndex: 0, height: "35%", width: "100%" }}
 				/>
 			)}
-			<button type="button" onClick={openMapModal}>
-				Abrir Mapa
-			</button>
+			<Button text="Abrir Mapa" onClick={openMapModal} />
 			{modalOpen && (
 				<MapModal
 					catId={catId}

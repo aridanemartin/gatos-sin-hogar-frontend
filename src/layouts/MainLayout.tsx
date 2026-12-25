@@ -1,15 +1,15 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
-import "./MainLayout.scss";
+import styles from "./MainLayout.module.css";
 import gatosSinHogarNavLogo from "@assets/logos/navLogo.png";
 import { Button } from "@components/Button/Button";
 
 const MainLayout = () => {
 	return (
-		<div className="mainLayout">
+		<div>
 			<header>
-				<nav className="mainLayout__nav">
-					<img src={gatosSinHogarNavLogo} alt="" height={55} />
-					<div className="mainLayout__navLinks">
+				<nav className={styles.nav}>
+					<img src={gatosSinHogarNavLogo} alt="Gatos Sin Hogar Gran Canaria" height={55} />
+					<div className={styles.navLinks}>
 						<ul>
 							<li>
 								<NavLink to="/adopta">Adopta</NavLink>
@@ -31,11 +31,11 @@ const MainLayout = () => {
 					</div>
 				</nav>
 			</header>
-			<main className="mainLayout__children">
+			<main className={styles.content}>
 				<Outlet />
 			</main>
-			<footer className="mainLayout__footer">
-				<div className="mainLayout__footerSocials">
+			<footer className={styles.footer}>
+				<div className={styles.socials}>
 					<Link to="/facebook">
 						<img
 							src="https://img.icons8.com/ios-glyphs/30/000000/facebook-new.png"
@@ -55,7 +55,7 @@ const MainLayout = () => {
 						/>
 					</Link>
 				</div>
-				<p className="mainLayout__copy">
+				<p className={styles.copy}>
 					&copy; 2024 Gatos Sin Hogar Gran Canaria
 				</p>
 			</footer>

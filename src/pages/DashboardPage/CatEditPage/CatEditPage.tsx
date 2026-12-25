@@ -15,7 +15,8 @@ import {
 	type GenderType,
 } from "@interfaces/CatForm";
 import { CatEditFormContext } from "@contexts/CatFormContext";
-import "./CatEditPage.scss";
+import styles from "./CatEditPage.module.css";
+import { Button } from "@components/Button/Button";
 import { ZodError, type typeToFlattenedError } from "zod";
 
 import UseToast from "@hooks/UseToast";
@@ -146,12 +147,13 @@ export const CatEditPage = ({ isEditPage }: { isEditPage?: boolean }) => {
 
 	return (
 		<>
-			<Link to="/dashboard" className="catPage__backLink">
+			<Link to="/dashboard">
 				Volver
 			</Link>
 			<Title variant={TitleVariant.H1}>Editar Gato</Title>
-			<form onSubmit={handleCatFormSubmit} className="catPage__form">
+			<form onSubmit={handleCatFormSubmit} className={styles.form}>
 				<GeneralInformationSection
+					className={styles.general}
 					birthDateRef={birthDateRef}
 					breedIdRef={breedIdRef}
 					catImageRef={catImageRef}
@@ -167,13 +169,14 @@ export const CatEditPage = ({ isEditPage }: { isEditPage?: boolean }) => {
 					spayedNeuteredRef={spayedNeuteredRef}
 				/>
 				<AboutCatSection
+					className={styles.about}
 					descriptionRef={descriptionRef}
 					personalityRef={personalityRef}
 					selectedFormValues={selectedFormValues}
 					errors={errors}
 				/>
 
-				<section className="catPage__healthRecordsSection">
+				<section className={styles.health}>
 					<h2>Historial Médico:</h2>
 					<TextAreaInput
 						name="dietary_needs"
@@ -193,11 +196,12 @@ export const CatEditPage = ({ isEditPage }: { isEditPage?: boolean }) => {
           locationId, clinicId and picture */}
 				</section>
 				<LocationSection
+					className={styles.location}
 					locations={formData.locations}
 					catId={catId}
 					catLocationId={selectedFormValues.locationId}
 				/>
-				<section className="catPage__clinicSection">
+				<section className={styles.clinic}>
 					<TextInput
 						name="clinicId"
 						label="Clínica Asignada"
@@ -210,14 +214,9 @@ export const CatEditPage = ({ isEditPage }: { isEditPage?: boolean }) => {
 						}
 					/>
 				</section>
-				<section className="catPage__buttonsSection">
-					<button type="button" className="button button-cancel">
-						Cancelar
-					</button>
-					<button className="button button-save" type="submit">
-						{" "}
-						Guardar Cambios{" "}
-					</button>
+				<section className={styles.actions}>
+					<Button variant="secondary" text="Cancelar" />
+					<Button variant="primary" type="submit" text="Guardar Cambios" />
 				</section>
 			</form>
 		</>

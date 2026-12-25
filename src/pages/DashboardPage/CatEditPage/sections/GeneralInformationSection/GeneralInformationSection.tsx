@@ -2,12 +2,13 @@ import { DateInput } from '@components/Inputs/DateInput/DateInput';
 import { SelectInput } from '@components/Inputs/SelectInput/SelectInput';
 import { TextInput } from '@components/Inputs/TextInput/TextInput';
 import type React from 'react';
-import './GeneralInformationSection.scss';
+import styles from './GeneralInformationSection.module.css';
 import type { CatFormData, CatFormFields } from '@interfaces/CatForm';
 import type { typeToFlattenedError } from 'zod';
 import { ImageInput } from '@components/Inputs/FileInput/ImageInput';
 
 interface GeneralInformationProps {
+  className?: string;
   nameRef: React.MutableRefObject<HTMLInputElement | null>;
   genderRef: React.MutableRefObject<HTMLSelectElement | null>;
   hasChipRef: React.MutableRefObject<HTMLSelectElement | null>;
@@ -36,13 +37,14 @@ export const GeneralInformationSection = ({
   selectedFormValues,
   handleResetImage,
   formData,
-  errors
+  errors,
+  className
 }: GeneralInformationProps) => {
   return (
-    <section className="generalInformationSection">
+    <section className={className}>
       <h2>Información General</h2>
-      <div className="generalInformationInputs">
-        <div className="generalInformationInputs__imageInput">
+      <div className={styles.inputs}>
+        <div>
           <ImageInput
             name="picture"
             label="Foto: "
@@ -51,7 +53,7 @@ export const GeneralInformationSection = ({
             onReset={handleResetImage}
           />
         </div>
-        <div className="generalInformationInputs__textInputs">
+        <div className={styles.fields}>
           <TextInput
             name="name"
             label="Nombre"
@@ -62,6 +64,7 @@ export const GeneralInformationSection = ({
             isFullWidth
           />
           <SelectInput
+            className={styles.halfField}
             name="gender"
             label="Género"
             options={formData.genders}
@@ -69,6 +72,7 @@ export const GeneralInformationSection = ({
             defaultValue={selectedFormValues.gender as unknown as string}
           />
           <SelectInput
+            className={styles.halfField}
             name="chip"
             label="Chip"
             isBooleanSelect={true}
@@ -76,6 +80,7 @@ export const GeneralInformationSection = ({
             defaultValue={Boolean(selectedFormValues.hasChip).toString()}
           />
           <SelectInput
+            className={styles.halfField}
             name="breed"
             label="Raza"
             hasEnumeratedOptions={true}
@@ -83,6 +88,7 @@ export const GeneralInformationSection = ({
             ref={breedIdRef}
           />
           <DateInput
+            className={styles.halfField}
             name="birth_date"
             label="Fecha de nacimiento"
             ref={birthDateRef}
@@ -90,6 +96,7 @@ export const GeneralInformationSection = ({
             // error={errors?.fieldErrors?.birthDate[0]}
           />
           <SelectInput
+            className={styles.halfField}
             name="spayed"
             label="Castrado/Esterilizado"
             isBooleanSelect={true}
@@ -97,6 +104,7 @@ export const GeneralInformationSection = ({
             defaultValue={Boolean(selectedFormValues.spayedNeutered).toString()}
           />
           <SelectInput
+            className={styles.halfField}
             name="leukemia"
             label="FeLV (Leucemia Felina)"
             isBooleanSelect={true}
@@ -108,6 +116,7 @@ export const GeneralInformationSection = ({
             }
           />
           <SelectInput
+            className={styles.halfField}
             name="passed"
             label="Ha Fallecido"
             isBooleanSelect={true}

@@ -1,5 +1,5 @@
 import { TestimonialsSlider } from "@components/TestimonialsSlider/TestimonialsSlider";
-import "./VolunteerPage.css";
+import styles from "./VolunteerPage.module.css";
 import { slides } from "@components/TestimonialsSlider/testimonialData";
 import { StaticCards } from "@components/StaticCards/StaticCards";
 import { Button } from "@components/Button/Button";
@@ -10,38 +10,35 @@ import { TitleVariant } from "@components/Title/Title.types";
 
 export const VolunteerPage = () => {
 	return (
-		<div className="volunteerPage">
-			<Title variant={TitleVariant.H2} className="volunteerTitle">
+		<div>
+			<Title variant={TitleVariant.H2} className={styles.pageTitle}>
 				VOLUNTARIOS
 			</Title>
 			<SideImageText
-				className="volunteerPageSideImageText"
+				className={styles.intro}
 				imageSrc={volunteersImageSrc}
 				imageAlt="Volunteer"
-				imagePosition="right"
+				imagePosition="top"
 			>
-				<h2 className="title">
+				<h2 className={styles.introTitle}>
 					Llenamos las barrigas, <br />
 					cuidamos las heridas,
 					<br /> pero sobre todo...
 					<br />
 					les damos una segunda oportunidad.{" "}
 				</h2>
-				<p className="description">
+				<p className={styles.introText}>
 					Ser voluntario significa cuidar, alimentar y dar cariño a los gatos
 					que más nos necesitan. Con solo dos horas al mes, puedes marcar la
 					diferencia. ¡Únete a nuestro equipo y cambia vidas!
 				</p>
 			</SideImageText>
-			<section className="joinUsBanner">
+			<section className={styles.joinUs}>
 				<p>
 					Con tan solo dos horas disponibles al mes puedes unirte a nuestro
 					equipo!
 				</p>
-				<Button
-					onClick={() => {}}
-					text="¡Quiero ser voluntario!"
-				/>
+				<Button onClick={() => {}} text="¡Quiero ser voluntario!" />
 			</section>
 
 			<Title variant={TitleVariant.H2}>ACTIVIDADES</Title>

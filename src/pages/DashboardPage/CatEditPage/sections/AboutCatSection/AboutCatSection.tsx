@@ -1,10 +1,10 @@
 import type { CatFormFields } from "@interfaces/CatForm";
 import type React from "react";
 import type { typeToFlattenedError } from "zod";
-import "./AboutCatSection.scss";
 import { TextAreaInput } from "@components/Inputs/TextAreaInput/TextAreaInput";
 
 interface AboutCatSectionProps {
+	className?: string;
 	descriptionRef: React.MutableRefObject<HTMLTextAreaElement | null>;
 	personalityRef: React.MutableRefObject<HTMLTextAreaElement | null>;
 	selectedFormValues: CatFormFields;
@@ -16,9 +16,10 @@ export const AboutCatSection = ({
 	personalityRef,
 	selectedFormValues,
 	errors,
+	className,
 }: AboutCatSectionProps) => {
 	return (
-		<section className="aboutCatSection">
+		<section className={className}>
 			<h2>
 				{selectedFormValues?.name
 					? `Sobre ${selectedFormValues.name}:`

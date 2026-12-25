@@ -1,9 +1,4 @@
 .slide {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	min-height: 500px;
 	padding: var(--space-m) 0 var(--space-xl);
 }
 
