@@ -11,12 +11,13 @@ export interface Testimonial {
   personName: string;
 }
 
+// Shown in this order on the home and volunteer pages.
 export const slides: Testimonial[] = [
   {
-    image: { src: yolanda, alt: '' },
+    image: { src: nazia, alt: '' },
     quote:
-      'Porque dar es recibir. Y porque recibimos más de lo que damos. No son sólo gatos, son parte de la familia de Gatos sin Hogar.',
-    personName: 'Yolanda'
+      'Si tú también amas a los animales y quieres colaborar de alguna forma, te animo a unirte. Es de las decisiones más bonitas que he tomado.',
+    personName: 'Nazia'
   },
   {
     image: { src: doramas, alt: '' },
@@ -25,9 +26,9 @@ export const slides: Testimonial[] = [
     personName: 'Doramas'
   },
   {
-    image: { src: nazia, alt: '' },
+    image: { src: yolanda, alt: '' },
     quote:
-      'Si tú también amas a los animales y quieres colaborar de alguna forma, te animo a unirte. Es de las decisiones más bonitas que he tomado.',
-    personName: 'Nazia'
+      'Porque dar es recibir. Y porque recibimos más de lo que damos. No son sólo gatos, son parte de la familia de Gatos sin Hogar.',
+    personName: 'Yolanda'
   },
 ];
