@@ -1,6 +1,6 @@
 import { Button } from "@components/Button/Button";
 import layout from "@styles/layout.module.css";
-import heroImgSrc from "@assets/pictures/mirandaPortada.webp";
+import heroImgSrc from "@assets/pictures/heroGatoNaranja.webp";
 import styles from "./Hero.module.css";
 
 export const Hero = () => (
@@ -8,7 +8,7 @@ export const Hero = () => (
 		<img
 			className={styles.image}
 			src={heroImgSrc}
-			alt="Gato blanco y negro mirando hacia arriba en un jardín"
+			alt="Gato naranja caminando por una calle"
 			// React 18 has no typed fetchPriority prop; pass the raw attribute.
 			{...{ fetchpriority: "high" }}
 		/>
