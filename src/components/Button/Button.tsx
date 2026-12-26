@@ -1,12 +1,15 @@
 import type { MouseEvent } from "react";
+import { Link } from "react-router-dom";
 import styles from "./Button.module.css";
 
-export type ButtonVariant = "primary" | "secondary" | "tertiary";
+export type ButtonVariant = "primary" | "secondary" | "link";
 
 interface ButtonProps {
 	text: string;
-	onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
 	variant?: ButtonVariant;
+	/** When set, renders a router link instead of a <button> (onClick is ignored). */
+	to?: string;
+	onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
 	type?: "button" | "submit" | "reset";
 	disabled?: boolean;
 	className?: string;
@@ -14,8 +17,9 @@ interface ButtonProps {
 
 export const Button = ({
 	text,
-	onClick,
 	variant = "secondary",
+	to,
+	onClick,
 	type = "button",
 	disabled,
 	className,
@@ -23,6 +27,14 @@ export const Button = ({
 	const classes = [styles.button, styles[variant], className]
 		.filter(Boolean)
 		.join(" ");
+
+	if (to) {
+		return (
+			<Link to={to} className={classes}>
+				{text}
+			</Link>
+		);
+	}
 
 	return (
 		<button type={type} className={classes} onClick={onClick} disabled={disabled}>
