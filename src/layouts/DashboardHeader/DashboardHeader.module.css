@@ -1,0 +1,75 @@
+.header {
+	background-color: var(--color-ink-deep);
+	color: var(--color-white);
+}
+
+.bar {
+	display: flex;
+	align-items: center;
+	gap: var(--space-m);
+	padding-block: var(--space-xs);
+}
+
+.brand {
+	color: inherit;
+	font-family: var(--font-heading);
+	font-size: var(--font-size-m);
+	font-weight: 800;
+	text-decoration: none;
+}
+
+.nav {
+	display: flex;
+	flex: 1;
+	gap: var(--space-xs);
+}
+
+.link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding-inline: var(--space-s);
+	color: var(--color-on-dark);
+	font-weight: 600;
+	text-decoration: none;
+
+	&:hover {
+		color: var(--color-white);
+	}
+
+	&[aria-current="page"] {
+		color: var(--color-white);
+		box-shadow: inset 0 -3px var(--color-accent);
+	}
+}
+
+.logout {
+	min-height: 44px;
+	padding: 0 14px;
+	border: 1px solid currentColor;
+	border-radius: var(--radius-control);
+	background: none;
+	color: inherit;
+	font-weight: 700;
+	font-size: 0.875rem;
+}
+
+.brand,
+.link,
+.logout {
+	&:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
+	}
+}
+
+/* Narrow phones: keep only the essentials on one line. */
+@media (max-width: 400px) {
+	.brand {
+		display: none;
+	}
+
+	.link {
+		padding-inline: var(--space-xs);
+	}
+}

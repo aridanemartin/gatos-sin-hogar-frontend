@@ -1,0 +1,225 @@
+.page {
+	padding-bottom: var(--space-xl);
+}
+
+.top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-s);
+	margin-bottom: var(--space-m);
+
+	& h1 {
+		font-size: var(--font-size-h2);
+		font-weight: 800;
+		letter-spacing: -0.03em;
+	}
+}
+
+.tools {
+	display: grid;
+	gap: var(--space-s);
+	margin-bottom: var(--space-m);
+}
+
+.search {
+	display: grid;
+	gap: 4px;
+	max-width: 420px;
+
+	& input {
+		min-height: 48px;
+		padding: 10px 14px;
+		border: 0;
+		border-bottom: 2px solid var(--color-ink);
+		border-radius: 0;
+		background-color: var(--color-surface-soft);
+		font: inherit;
+		color: var(--color-ink);
+
+		&:focus-visible {
+			outline: 2px solid var(--color-ink);
+			outline-offset: 2px;
+		}
+	}
+}
+
+.searchLabel {
+	font-size: 0.875rem;
+	font-weight: 700;
+	color: var(--color-ink);
+}
+
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs);
+}
+
+.chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 44px;
+	padding: 0 14px;
+	border: 2px solid var(--color-ink);
+	border-radius: 999px;
+	background: var(--color-white);
+	color: var(--color-ink);
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 700;
+	cursor: pointer;
+
+	&[aria-pressed="true"] {
+		background-color: var(--color-ink);
+		color: var(--color-white);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--color-ink);
+		outline-offset: 2px;
+	}
+}
+
+.count {
+	font-weight: 600;
+	opacity: 0.8;
+}
+
+.summary {
+	margin-bottom: var(--space-xs);
+	font-size: 0.875rem;
+	color: var(--color-text);
+}
+
+.message {
+	padding-block: var(--space-l);
+	color: var(--color-text);
+}
+
+.head {
+	display: none;
+}
+
+.rows {
+	border-top: 2px solid var(--color-ink);
+}
+
+/* Mobile: photo · who · edit; location and state hidden to stay compact. */
+.row {
+	display: grid;
+	grid-template-columns: 56px 1fr auto;
+	align-items: center;
+	gap: var(--space-s);
+	padding-block: 10px;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.thumb {
+	display: grid;
+	place-items: center;
+	width: 56px;
+	aspect-ratio: 1;
+	overflow: hidden;
+	background-color: var(--color-surface-soft);
+	color: var(--color-text-muted);
+
+	& img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	& svg {
+		width: 60%;
+		height: auto;
+	}
+}
+
+.who {
+	display: grid;
+	min-width: 0;
+
+	& strong {
+		font-family: var(--font-heading);
+		font-size: 1.0625rem;
+		overflow-wrap: anywhere;
+	}
+}
+
+.meta {
+	font-size: 0.8125rem;
+	color: var(--color-text);
+}
+
+.warn {
+	font-size: 0.8125rem;
+	font-weight: 700;
+	color: var(--color-danger);
+}
+
+.col {
+	display: none;
+}
+
+.colLabel {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.edit {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding-inline: var(--space-xs);
+	color: var(--color-ink);
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 0.3em;
+
+	&:focus-visible {
+		outline: 2px solid var(--color-ink);
+		outline-offset: 2px;
+	}
+}
+
+@media (min-width: 768px) {
+	.tools {
+		grid-template-columns: minmax(240px, 420px) 1fr;
+		align-items: end;
+	}
+
+	.head,
+	.row {
+		/* Fixed last column so the heading row lines up with every row. */
+		grid-template-columns: 56px 2fr 1.2fr 1fr 5rem;
+	}
+
+	.head {
+		display: grid;
+		align-items: end;
+		gap: var(--space-s);
+		padding-block: var(--space-xs);
+		font-size: var(--font-size-xs);
+		font-weight: 800;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-text-muted);
+	}
+
+	.edit {
+		justify-self: end;
+	}
+
+	.col {
+		display: block;
+		font-size: 0.875rem;
+		color: var(--color-text);
+	}
+}

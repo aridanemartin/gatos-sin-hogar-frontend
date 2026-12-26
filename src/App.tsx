@@ -4,6 +4,7 @@ import { Outlet } from "react-router";
 import { VaccineEditPage } from "./pages/DashboardPage/VaccineEditPage/VaccineEditPage";
 import { VolunteerEditPage } from "./pages/DashboardPage/VolunteerEditPage/VolunteerEditPage";
 import { CatEditPage } from "./pages/DashboardPage/CatEditPage/CatEditPage";
+import { DashboardHome } from "./pages/DashboardPage/DashboardHome/DashboardHome";
 import { TaskEditPage } from "./pages/DashboardPage/TaskEditPage/TaskEditPage";
 import { HomePage } from "./pages/HomePage/HomePage";
 import { AdoptPage } from "./pages/Adopt/Adopt";
@@ -31,16 +32,7 @@ function App() {
 				<Route index element={<HomePage />} />
 				<Route element={<ProtectedRoute />}>
 					<Route path="dashboard">
-						<Route
-							index
-							element={
-								<ErrorScreen
-									errorCode="404"
-									errorMessage="Esta página no existe"
-									description="Puede que el enlace esté mal escrito o que la página se haya movido."
-								/>
-							}
-						/>
+						<Route index element={<DashboardHome />} />
 
 						<Route
 							path="gatos/create"

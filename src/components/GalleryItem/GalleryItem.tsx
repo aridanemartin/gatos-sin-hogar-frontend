@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { CatIcon } from "@assets/icons/svg/CatIcon";
+import { catMeta } from "@helpers/catLabels";
 import styles from "./GalleryItem.module.css";
 
 interface GalleryItemProps {
@@ -14,22 +15,6 @@ interface GalleryItemProps {
 	action?: ReactNode;
 }
 
-const GENDER_LABEL: Record<string, string> = { MALE: "Macho", FEMALE: "Hembra" };
-
-function ageLabel(birthDate?: string): string | undefined {
-	if (!birthDate) return undefined;
-	const born = new Date(birthDate);
-	if (Number.isNaN(born.getTime())) return undefined;
-	const now = new Date();
-	let years = now.getFullYear() - born.getFullYear();
-	const beforeBirthday =
-		now.getMonth() < born.getMonth() ||
-		(now.getMonth() === born.getMonth() && now.getDate() < born.getDate());
-	if (beforeBirthday) years -= 1;
-	if (years < 1) return "Menos de 1 año";
-	return years === 1 ? "1 año" : `${years} años`;
-}
-
 export const GalleryItem = ({
 	name,
 	src,
@@ -42,9 +27,7 @@ export const GalleryItem = ({
 	// A URL can still fail (e.g. the stored file is gone): fall back to the icon.
 	const [failed, setFailed] = useState(false);
 	const hasPhoto = typeof src === "string" && src !== "" && !failed;
-	const meta = [gender && GENDER_LABEL[gender], ageLabel(birthDate)]
-		.filter(Boolean)
-		.join(" · ");
+	const meta = catMeta(gender, birthDate);
 
 	return (
 		<article className={styles.card}>

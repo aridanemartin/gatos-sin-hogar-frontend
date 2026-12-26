@@ -143,7 +143,7 @@ export const CatEditPage = ({ isEditPage }: { isEditPage?: boolean }) => {
 		<form onSubmit={handleCatFormSubmit} className={styles.page} noValidate>
 			<div className={`${layout.wrap} ${styles.column}`}>
 				<p className={styles.crumb}>
-					<Link to="/adopta">← Gatos en adopción</Link>
+					<Link to="/dashboard">← Gatos</Link>
 				</p>
 				<h1 className={styles.title}>{title}</h1>
 

@@ -38,7 +38,7 @@ export const AccessPage = () => {
 			if (!data?.user) return loginFailed();
 
 			setUserData(data);
-			navigate("/dashboard/gatos/create");
+			navigate("/dashboard");
 		} catch {
 			loginFailed();
 		}
