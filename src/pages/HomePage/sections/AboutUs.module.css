@@ -1,0 +1,49 @@
+.about {
+	display: grid;
+	gap: var(--space-l);
+	padding-block: 4rem;
+}
+
+.title {
+	font-size: var(--font-size-h2);
+	font-weight: 800;
+	letter-spacing: -0.03em;
+}
+
+.body {
+	display: grid;
+	justify-items: start;
+	gap: var(--space-s);
+	color: var(--color-text);
+	font-size: var(--font-size-lead);
+}
+
+.figure {
+	& img {
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+	}
+
+	& figcaption {
+		margin-top: var(--space-xs);
+		color: var(--color-text);
+		font-size: 0.875rem;
+	}
+}
+
+@media (min-width: 768px) {
+	.about {
+		grid-template-columns: 5fr 7fr;
+		gap: 4rem;
+	}
+
+	.figure {
+		grid-column: 1 / -1;
+
+		& img {
+			aspect-ratio: 2 / 1;
+			object-position: 50% 40%;
+		}
+	}
+}

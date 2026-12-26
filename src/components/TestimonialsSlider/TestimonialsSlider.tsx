@@ -1,43 +1,46 @@
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation } from "swiper/modules";
-import { Link } from "react-router-dom";
-import quotesIcon from "@assets/icons/quotes.png";
+import { A11y, Pagination } from "swiper/modules";
+import layout from "@styles/layout.module.css";
 import type { Testimonial } from "./testimonialData";
 
 import "swiper/css";
-import "swiper/css/navigation";
+import "swiper/css/pagination";
 import styles from "./TestimonialsSlider.module.css";
 
 interface TestimonialsSliderProps {
 	slides: Testimonial[];
 }
 
-export const TestimonialsSlider = ({ slides }: TestimonialsSliderProps) => {
-	return (
-		<Swiper navigation={true} modules={[Navigation]}>
-			{slides.map((slide) => (
-				<SwiperSlide key={slide.personName} className={styles.slide}>
-					<div className={styles.testimonial}>
-						<div className={styles.quotes}>
-							<img src={quotesIcon} alt="" />
-						</div>
-						<div className={styles.body}>
+export const TestimonialsSlider = ({ slides }: TestimonialsSliderProps) => (
+	<section className={styles.section} aria-label="Testimonios de voluntarios">
+		<div className={layout.wrap}>
+			<Swiper
+				modules={[Pagination, A11y]}
+				pagination={{ clickable: true }}
+				a11y={{
+					paginationBulletMessage: "Ir al testimonio {{index}}",
+					prevSlideMessage: "Testimonio anterior",
+					nextSlideMessage: "Testimonio siguiente",
+				}}
+				autoHeight
+			>
+				{slides.map((slide) => (
+					<SwiperSlide key={slide.personName}>
+						<figure className={styles.testimonial}>
 							<img
 								className={styles.image}
 								src={slide.image.src}
-								alt={slide.image.alt}
+								alt=""
+								loading="lazy"
 							/>
-							<div className={styles.text}>
-								<h3 className={styles.quote}>"{slide.quote}"</h3>
-								<p className={styles.person}>{slide.personName}</p>
+							<div>
+								<blockquote className={styles.quote}>«{slide.quote}»</blockquote>
+								<figcaption className={styles.person}>{slide.personName}</figcaption>
 							</div>
-						</div>
-						<Link className={styles.link} to={slide.link.to}>
-							{slide.link.text}
-						</Link>
-					</div>
-				</SwiperSlide>
-			))}
-		</Swiper>
-	);
-};
+						</figure>
+					</SwiperSlide>
+				))}
+			</Swiper>
+		</div>
+	</section>
+);

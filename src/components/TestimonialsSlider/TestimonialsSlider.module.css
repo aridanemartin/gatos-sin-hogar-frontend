@@ -1,84 +1,66 @@
-.slide {
-	padding: var(--space-m) 0 var(--space-xl);
-}
+.section {
+	padding-block: 4rem;
+	background-color: var(--color-surface-soft);
 
-.testimonial {
-	max-width: 900px;
-	margin: 0 auto;
-}
+	/* Swiper's bullets sit under the slide; make them 44px targets. */
+	& :global(.swiper) {
+		padding-bottom: 3.5rem;
+	}
 
-.quotes {
-	display: flex;
-	justify-content: flex-end;
+	& :global(.swiper-pagination-bullet) {
+		width: 10px;
+		height: 10px;
+		margin: 17px !important;
+		opacity: 1;
+		position: relative;
+	}
 
-	& img {
-		height: 20px;
+	& :global(.swiper-pagination-bullet::after) {
+		content: "";
+		position: absolute;
+		inset: -17px;
+	}
+
+	& :global(.swiper-pagination-bullet-active) {
+		width: 28px;
+		border-radius: 5px;
+	}
+
+	& :global(.swiper-pagination-bullet:focus-visible) {
+		outline: 2px solid var(--color-ink);
+		outline-offset: 4px;
 	}
 }
 
-.body {
-	display: flex;
-	justify-content: center;
+.testimonial {
+	display: grid;
 	align-items: center;
-	gap: 50px;
-	min-height: 245px;
-	padding: 0 var(--space-xl);
+	gap: var(--space-l);
 }
 
 .image {
-	flex-shrink: 0;
-	width: 245px;
-	height: 245px;
+	width: 100%;
+	max-width: 320px;
+	aspect-ratio: 1;
 	object-fit: cover;
 }
 
 .quote {
-	margin-bottom: var(--space-m);
-	font-size: var(--font-size-m);
-	font-weight: 700;
-	line-height: 25px;
-	text-wrap: balance;
+	font-family: var(--font-heading);
+	font-size: var(--font-size-h3);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.3;
 }
 
 .person {
-	color: var(--color-text-muted);
+	margin-top: var(--space-m);
+	font-weight: 700;
 }
 
-.link {
-	display: flex;
-	justify-content: flex-end;
-	color: var(--color-text);
-	text-decoration: none;
-}
-
-@media (width < 768px) {
-	.body {
-		flex-direction: column;
-		gap: var(--space-m);
-		padding: 0;
-	}
-
-	.image {
-		width: 100%;
-	}
-
-	.text {
-		margin-bottom: var(--space-m);
-		text-align: center;
-	}
-
-	.quote {
-		font-size: var(--font-size-s);
-	}
-
-	.person {
-		font-size: var(--font-size-xs);
-	}
-
-	.link {
-		justify-content: center;
-		padding: 0 var(--space-m);
-		font-size: var(--font-size-xs);
-		text-decoration: underline;
+@media (min-width: 768px) {
+	.testimonial {
+		grid-template-columns: 320px 1fr;
+		gap: 3.5rem;
 	}
 }
