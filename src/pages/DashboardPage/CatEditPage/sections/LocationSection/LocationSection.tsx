@@ -1,28 +1,20 @@
-import { MapWidget } from "@components/MapWidget/MapWidget";
-import { MapModal } from "@components/MapModal/MapModal";
-import type { CatLocation } from "@interfaces/CatForm";
 import { type MouseEvent, useState } from "react";
 import { Button } from "@components/Button/Button";
+import { MapModal } from "@components/MapModal/MapModal";
+import { MapWidget } from "@components/MapWidget/MapWidget";
+import type { CatLocation } from "@interfaces/CatForm";
+import block from "../formBlock.module.css";
 
 interface LocationSectionProps {
 	locations: CatLocation[];
 	catLocationId: number | null;
 	catId?: string;
-	className?: string;
 }
 
-export const LocationSection = ({
-	locations,
-	catLocationId,
-	catId,
-	className,
-}: LocationSectionProps) => {
+export const LocationSection = ({ locations, catLocationId, catId }: LocationSectionProps) => {
 	const [modalOpen, setModalOpen] = useState(false);
 
-	const selectedLocation = locations.find(
-		(location) => location.id === catLocationId,
-	);
-
+	const selectedLocation = locations.find((location) => location.id === catLocationId);
 	const selectedLocationPosition = selectedLocation
 		? { lat: selectedLocation.x_coord, lng: selectedLocation.y_coord }
 		: null;
@@ -32,32 +24,34 @@ export const LocationSection = ({
 		setModalOpen(true);
 	};
 
-	const closeMapModal = () => {
-		setModalOpen(false);
-	};
-
 	return (
-		<section className={className}>
-			<h2>Localización:</h2>
-			{selectedLocation?.name ?? "Localización desconocida"}
-
+		<fieldset className={block.block}>
+			<legend className={block.title}>Ubicación</legend>
+			<p>
+				<strong>{selectedLocation?.name ?? "Sin ubicación asignada"}</strong>
+			</p>
 			{selectedLocationPosition && (
 				<MapWidget
 					mapPosition={selectedLocationPosition}
 					handleMapPosition={() => {}}
 					isMarkerDraggable={false}
-					styles={{ zIndex: 0, height: "35%", width: "100%" }}
+					styles={{ zIndex: 0, height: "240px", width: "100%" }}
 				/>
 			)}
-			<Button text="Abrir Mapa" onClick={openMapModal} />
+			<div>
+				<Button
+					text={selectedLocation ? "Cambiar ubicación" : "Elegir ubicación"}
+					onClick={openMapModal}
+				/>
+			</div>
 			{modalOpen && (
 				<MapModal
 					catId={catId}
 					catLocationId={catLocationId}
 					locations={locations}
-					closeModal={closeMapModal}
+					closeModal={() => setModalOpen(false)}
 				/>
 			)}
-		</section>
+		</fieldset>
 	);
 };

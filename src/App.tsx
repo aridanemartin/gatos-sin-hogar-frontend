@@ -18,7 +18,7 @@ const ProtectedRoute = () => {
 	const { userData, loading } = useContext(AuthContext);
 
 	if (loading) {
-		return <div>Loading...</div>;
+		return <p>Cargando…</p>;
 	}
 
 	return userData?.user ? <Outlet /> : <Navigate to="/" />;
@@ -35,8 +35,9 @@ function App() {
 							index
 							element={
 								<ErrorScreen
-									errorMessage="La página que estás buscando no existe"
 									errorCode="404"
+									errorMessage="Esta página no existe"
+									description="Puede que el enlace esté mal escrito o que la página se haya movido."
 								/>
 							}
 						/>
@@ -73,8 +74,9 @@ function App() {
 					path="*"
 					element={
 						<ErrorScreen
-							errorMessage="La página que estás buscando no existe"
 							errorCode="404"
+							errorMessage="Esta página no existe"
+							description="Puede que el enlace esté mal escrito o que la página se haya movido."
 						/>
 					}
 				/>

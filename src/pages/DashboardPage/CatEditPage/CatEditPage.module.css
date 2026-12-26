@@ -1,47 +1,50 @@
-.form {
-	display: grid;
-	grid-template-areas:
-		"header header actions"
-		"general general location"
-		"about about about"
-		"health health clinic";
-	grid-template-columns: 1fr 1fr auto;
-	gap: 60px 50px;
-	margin-bottom: var(--space-m);
-	padding: 40px;
-	border: 1px solid var(--color-border);
-	border-radius: var(--radius-m);
+.page {
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+}
 
-	& h2 {
-		margin-bottom: var(--space-m);
-		font-size: var(--font-size-m);
+.column {
+	padding-bottom: var(--space-l);
+
+	& > * {
+		max-width: 720px;
+	}
+}
+
+.crumb {
+	padding-top: var(--space-l);
+	font-size: 0.875rem;
+
+	& a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		color: var(--color-ink);
 		font-weight: 700;
 	}
 }
 
-.general {
-	grid-area: general;
+.title {
+	margin-bottom: var(--space-m);
+	font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.75rem);
+	font-weight: 800;
+	letter-spacing: -0.03em;
 }
 
-.about {
-	grid-area: about;
+/* Always within reach, also on phones. */
+.saveBar {
+	position: sticky;
+	bottom: 0;
+	z-index: 5;
+	border-top: 1px solid var(--color-border);
+	background-color: var(--color-white);
+	box-shadow: 0 -4px 12px rgb(0 0 0 / 6%);
 }
 
-.location {
-	grid-area: location;
-}
-
-.health {
-	grid-area: health;
-}
-
-.clinic {
-	grid-area: clinic;
-}
-
-.actions {
+.saveInner {
 	display: flex;
-	align-items: center;
-	gap: var(--space-m);
-	grid-area: actions;
+	justify-content: flex-end;
+	gap: var(--space-s);
+	padding-block: var(--space-s);
 }

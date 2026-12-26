@@ -1,0 +1,43 @@
+/* Shared look for the editor's blocks: one titled group of fields. */
+.block {
+	display: grid;
+	gap: var(--space-m);
+	min-width: 0;
+	margin: 0;
+	padding: 28px 0;
+	border: 0;
+	border-top: 1px solid var(--color-border);
+}
+
+/* Floated so the legend sits inside the block instead of on its border. */
+.title {
+	float: left;
+	width: 100%;
+	padding: 0;
+	font-family: var(--font-heading);
+	font-size: 1.375rem;
+	font-weight: 800;
+	letter-spacing: -0.01em;
+}
+
+/* Fields drop their own spacing and fill their cell. */
+.grid {
+	display: grid;
+	gap: var(--space-m);
+
+	& > * {
+		width: 100%;
+		margin-bottom: 0;
+	}
+}
+
+@media (min-width: 768px) {
+	.grid {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.stack > * {
+	width: 100%;
+	margin-bottom: 0;
+}

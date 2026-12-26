@@ -10,7 +10,9 @@ const MainLayout = () => {
 	// Pages that start with a full-bleed hero manage their own width.
 	const { pathname } = useLocation();
 	const isHome = pathname === "/";
-	const isFullBleed = FULL_BLEED_PATHS.includes(pathname);
+	// The cat editor lays out its own column and sticky save bar.
+	const isFullBleed =
+		FULL_BLEED_PATHS.includes(pathname) || pathname.startsWith("/dashboard/gatos/");
 
 	return (
 		<div className={styles.page}>

@@ -1,48 +1,36 @@
-import {
-	useRef,
-	useState,
-	useEffect,
-	type ChangeEvent,
-	useContext,
-} from "react";
-import { TextInput } from "@components/Inputs/TextInput/TextInput";
-import { TextAreaInput } from "@components/Inputs/TextAreaInput/TextAreaInput";
-import { Link, useParams } from "react-router-dom";
-import { UseFormSetupData } from "@hooks/UseFormSetupData";
-import {
-	type CatFormFields,
-	CatFormSchema,
-	type GenderType,
-} from "@interfaces/CatForm";
-import { CatEditFormContext } from "@contexts/CatFormContext";
-import styles from "./CatEditPage.module.css";
+import { type FormEvent, useContext, useEffect, useRef, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import type { typeToFlattenedError } from "zod";
 import { Button } from "@components/Button/Button";
-import { ZodError, type typeToFlattenedError } from "zod";
-
-import UseToast from "@hooks/UseToast";
-import { environment } from "@consts/environments";
-import {
-	type FetchCatDataResult,
-	useFetchCatData,
-} from "@hooks/useFetchCatData";
-import { GeneralInformationSection } from "./sections/GeneralInformationSection/GeneralInformationSection";
-import { AboutCatSection } from "./sections/AboutCatSection/AboutCatSection";
-import { TitleVariant } from "@components/Title/Title.types";
-import { Title } from "@components/Title/Title";
-import { LocationSection } from "./sections/LocationSection/LocationSection";
 import { ErrorScreen } from "@components/ErrorScreen/ErrorScreen";
+import { environment } from "@consts/environments";
+import { CatEditFormContext } from "@contexts/CatFormContext";
+import { type FetchCatDataResult, useFetchCatData } from "@hooks/useFetchCatData";
+import { UseFormSetupData } from "@hooks/UseFormSetupData";
+import UseToast from "@hooks/UseToast";
+import { type CatFormFields, CatFormSchema, type GenderType } from "@interfaces/CatForm";
+import layout from "@styles/layout.module.css";
+import { AboutCatSection } from "./sections/AboutCatSection/AboutCatSection";
+import { GeneralInformationSection } from "./sections/GeneralInformationSection/GeneralInformationSection";
+import { HealthSection } from "./sections/HealthSection/HealthSection";
+import { LocationSection } from "./sections/LocationSection/LocationSection";
+import styles from "./CatEditPage.module.css";
+
+const NO_ERRORS = {} as typeToFlattenedError<CatFormFields>;
+
+/** "true" / "false" / "null" from a yes-no-unknown select. */
+const readBool = (value?: string) => (value === "null" || value === undefined ? null : value === "true");
 
 export const CatEditPage = ({ isEditPage }: { isEditPage?: boolean }) => {
 	const { baseUrl } = environment;
 	const { catId } = useParams();
+	const navigate = useNavigate();
 	const { toastSuccess, toastError } = UseToast();
 
-	const [errors, setErrors] = useState(
-		{} as typeToFlattenedError<CatFormFields>,
-	);
+	const [errors, setErrors] = useState(NO_ERRORS);
+	const [saving, setSaving] = useState(false);
 
-	const { selectedFormValues, setSelectedFormValues } =
-		useContext(CatEditFormContext);
+	const { selectedFormValues, setSelectedFormValues } = useContext(CatEditFormContext);
 	const {
 		loading: fetchCatDataLoading,
 		catData,
@@ -52,7 +40,7 @@ export const CatEditPage = ({ isEditPage }: { isEditPage?: boolean }) => {
 	const birthDateRef = useRef<HTMLInputElement>(null);
 	const breedIdRef = useRef<HTMLSelectElement>(null);
 	const catImageRef = useRef<HTMLInputElement>(null);
-	const clinicIdRef = useRef<HTMLInputElement>(null);
+	const clinicIdRef = useRef<HTMLSelectElement>(null);
 	const descriptionRef = useRef<HTMLTextAreaElement>(null);
 	const dietaryNeedsRef = useRef<HTMLTextAreaElement>(null);
 	const genderRef = useRef<HTMLSelectElement>(null);
@@ -65,95 +53,101 @@ export const CatEditPage = ({ isEditPage }: { isEditPage?: boolean }) => {
 	const spayedNeuteredRef = useRef<HTMLSelectElement>(null);
 
 	const handleResetImage = () => {
-		if (catImageRef?.current) {
-			catImageRef.current.value = "";
-		}
+		if (catImageRef.current) catImageRef.current.value = "";
 	};
 
 	const formData = UseFormSetupData();
 
 	useEffect(() => {
-		if (catData) {
-			setSelectedFormValues(catData);
-		}
+		if (catData) setSelectedFormValues(catData);
 	}, [catData, setSelectedFormValues]);
 
-	const handleCatFormSubmit = async (event: ChangeEvent<HTMLFormElement>) => {
+	const handleCatFormSubmit = async (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 
 		const formFields: CatFormFields = {
-			birthDate: birthDateRef?.current?.value || "",
-			breedId: Number(breedIdRef?.current?.value) || 0,
-			clinicId: Number(clinicIdRef?.current?.value),
-			description: descriptionRef?.current?.value || "",
-			dietaryNeeds: dietaryNeedsRef?.current?.value || "",
-			gender: (genderRef?.current?.value as GenderType) || "UNKNOWN",
-			hasChip: Boolean(hasChipRef?.current?.value === "true"),
-			hasLeukemia:
-				hasLeukemiaRef?.current?.value === "null"
-					? null
-					: Boolean(hasLeukemiaRef?.current?.value === "true"),
-			hasPassedAway: Boolean(hasPassedAwayRef.current?.value === "true"),
-			locationId: Number(selectedFormValues.locationId),
-			medicalConditions: medicalConditionsRef?.current?.value || "",
-			name: nameRef?.current?.value || "",
-			personality: personalityRef?.current?.value || "",
-			picture: catImageRef?.current?.value || selectedFormValues.picture || "",
-			spayedNeutered: Boolean(spayedNeuteredRef?.current?.value === "true"),
+			birthDate: birthDateRef.current?.value || "",
+			breedId: breedIdRef.current?.value ? Number(breedIdRef.current.value) : null,
+			clinicId: clinicIdRef.current?.value ? Number(clinicIdRef.current.value) : null,
+			description: descriptionRef.current?.value || "",
+			dietaryNeeds: dietaryNeedsRef.current?.value || "",
+			gender: (genderRef.current?.value as GenderType) || "UNKNOWN",
+			hasChip: readBool(hasChipRef.current?.value) === true,
+			hasLeukemia: readBool(hasLeukemiaRef.current?.value),
+			hasPassedAway: readBool(hasPassedAwayRef.current?.value) === true,
+			locationId: selectedFormValues.locationId ? Number(selectedFormValues.locationId) : null,
+			medicalConditions: medicalConditionsRef.current?.value || "",
+			name: nameRef.current?.value || "",
+			personality: personalityRef.current?.value || "",
+			picture: selectedFormValues.picture || "",
+			spayedNeutered: readBool(spayedNeuteredRef.current?.value),
 		};
 
+		const parsed = CatFormSchema.safeParse(formFields);
+		if (!parsed.success) {
+			setErrors(parsed.error.flatten());
+			toastError("Revisa los campos marcados en rojo.");
+			return;
+		}
+		setErrors(NO_ERRORS);
+		setSaving(true);
+
 		try {
-			const validatedData = CatFormSchema.parse(formFields);
-
-			await fetch(`${baseUrl}/cats/${catId ?? ""}`, {
+			const response = await fetch(`${baseUrl}/cats/${catId ?? ""}`, {
 				method: catId ? "PUT" : "POST",
-				headers: {
-					"Content-Type": "application/json",
-				},
+				headers: { "Content-Type": "application/json" },
 				credentials: "include",
-				body: JSON.stringify(validatedData),
+				body: JSON.stringify(parsed.data),
 			});
+			if (!response.ok) throw new Error(`Save failed: ${response.status}`);
 
-			if (catImageRef?.current?.files?.[0]) {
-				const formData = new FormData();
-				formData.append("picture", catImageRef?.current?.files[0]);
-
-				await fetch(`${baseUrl}/cats/upload-image/${catId}`, {
+			// A new cat only has an id once the server has created it.
+			const savedId = catId ?? String((await response.json())?.insertId ?? "");
+			const file = catImageRef.current?.files?.[0];
+			if (file && savedId) {
+				const upload = new FormData();
+				upload.append("picture", file);
+				const uploadResponse = await fetch(`${baseUrl}/cats/upload-image/${savedId}`, {
 					method: "POST",
 					credentials: "include",
-					body: formData,
+					body: upload,
 				});
+				if (!uploadResponse.ok) {
+					toastError("Los datos se guardaron, pero la foto no se pudo subir.");
+					return;
+				}
 			}
 
-			toastSuccess("Gato guardado con éxito");
-		} catch (error) {
-			if (error instanceof ZodError) {
-				const errorObj = error.flatten();
-				setErrors(errorObj);
-				toastError(`Error al guardar/actualizar el gato: ${errorObj}`);
-			} else {
-				toastError("Error al guardar/actualizar el gato.");
-			}
+			toastSuccess("Gato guardado.");
+			if (!catId && savedId) navigate(`/dashboard/gatos/${savedId}/edit`, { replace: true });
+		} catch {
+			toastError("No se pudo guardar el gato. Inténtalo de nuevo.");
+		} finally {
+			setSaving(false);
 		}
 	};
 
 	if (fetchCatDataError) {
-		return <ErrorScreen errorMessage={fetchCatDataError} />;
+		return <ErrorScreen errorMessage="No se pudo cargar este gato" description={fetchCatDataError} />;
 	}
 
 	if (fetchCatDataLoading && isEditPage) {
-		return <div>Loading...</div>;
+		return <p className={layout.wrap}>Cargando…</p>;
 	}
 
+	const title = isEditPage
+		? `Editar a ${selectedFormValues.name || "este gato"}`
+		: "Nuevo gato";
+
 	return (
-		<>
-			<Link to="/dashboard">
-				Volver
-			</Link>
-			<Title variant={TitleVariant.H1}>Editar Gato</Title>
-			<form onSubmit={handleCatFormSubmit} className={styles.form}>
+		<form onSubmit={handleCatFormSubmit} className={styles.page} noValidate>
+			<div className={`${layout.wrap} ${styles.column}`}>
+				<p className={styles.crumb}>
+					<Link to="/adopta">← Gatos en adopción</Link>
+				</p>
+				<h1 className={styles.title}>{title}</h1>
+
 				<GeneralInformationSection
-					className={styles.general}
 					birthDateRef={birthDateRef}
 					breedIdRef={breedIdRef}
 					catImageRef={catImageRef}
@@ -161,64 +155,44 @@ export const CatEditPage = ({ isEditPage }: { isEditPage?: boolean }) => {
 					formData={formData}
 					genderRef={genderRef}
 					handleResetImage={handleResetImage}
+					nameRef={nameRef}
+					selectedFormValues={selectedFormValues}
+				/>
+				<HealthSection
+					spayedNeuteredRef={spayedNeuteredRef}
 					hasChipRef={hasChipRef}
 					hasLeukemiaRef={hasLeukemiaRef}
 					hasPassedAwayRef={hasPassedAwayRef}
-					nameRef={nameRef}
+					dietaryNeedsRef={dietaryNeedsRef}
+					medicalConditionsRef={medicalConditionsRef}
+					clinicIdRef={clinicIdRef}
 					selectedFormValues={selectedFormValues}
-					spayedNeuteredRef={spayedNeuteredRef}
+					formData={formData}
 				/>
 				<AboutCatSection
-					className={styles.about}
 					descriptionRef={descriptionRef}
 					personalityRef={personalityRef}
 					selectedFormValues={selectedFormValues}
 					errors={errors}
 				/>
-
-				<section className={styles.health}>
-					<h2>Historial Médico:</h2>
-					<TextAreaInput
-						name="dietary_needs"
-						label="Dieta Específica"
-						placeholder="Dieta Específica"
-						ref={dietaryNeedsRef}
-						defaultValue={selectedFormValues.dietaryNeeds}
-					/>
-					<TextAreaInput
-						name="medical_conditions"
-						label="Condiciones Médicas"
-						placeholder="Condiciones Médicas"
-						ref={medicalConditionsRef}
-						defaultValue={selectedFormValues.medicalConditions}
-					/>
-					{/* TODO: This inputs are set temporary. Remember to change it for the real
-          locationId, clinicId and picture */}
-				</section>
 				<LocationSection
-					className={styles.location}
 					locations={formData.locations}
 					catId={catId}
 					catLocationId={selectedFormValues.locationId}
 				/>
-				<section className={styles.clinic}>
-					<TextInput
-						name="clinicId"
-						label="Clínica Asignada"
-						ref={clinicIdRef}
-						placeholder="Clínica Asignada"
-						defaultValue={
-							selectedFormValues?.clinicId
-								? String(selectedFormValues?.clinicId)
-								: ""
-						}
+			</div>
+
+			<div className={styles.saveBar}>
+				<div className={`${layout.wrap} ${styles.saveInner}`}>
+					<Button variant="secondary" text="Cancelar" onClick={() => navigate(-1)} />
+					<Button
+						variant="primary"
+						type="submit"
+						text={saving ? "Guardando…" : "Guardar cambios"}
+						disabled={saving}
 					/>
-				</section>
-				<section className={styles.actions}>
-					<Button variant="secondary" text="Cancelar" />
-					<Button variant="primary" type="submit" text="Guardar Cambios" />
-				</section>
-			</form>
-		</>
+				</div>
+			</div>
+		</form>
 	);
 };

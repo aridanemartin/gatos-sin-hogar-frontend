@@ -86,7 +86,8 @@ export const CatApiFormSchema = z.object({
   breed_id: z.number().nullable(),
   birth_date: z.string().nullable(),
   spayed_neutered: z.number().nullable(),
-  has_leukemia: z.number().nullable(),
+  // Missing from some databases that predate the column.
+  has_leukemia: z.number().nullish(),
   medical_conditions: z.string().nullable(),
   dietary_needs: z.string().nullable(),
   has_passed_away: z.number().nullable(),

@@ -50,14 +50,15 @@ export const useFetchCatData = (
         const updatedCatData: CatFormFields = {
           name: name || '',
           gender: gender || 'UNKNOWN',
-          birthDate: birth_date || '',
+          // <input type="date"> needs YYYY-MM-DD, the API sends a full ISO date.
+          birthDate: birth_date ? birth_date.slice(0, 10) : '',
           description: description || '',
           personality: personality || '',
           hasChip: Boolean(has_chip),
           picture: picture || '',
           breedId: breed_id,
           spayedNeutered: Boolean(spayed_neutered),
-          hasLeukemia: has_leukemia === null ? null : Boolean(has_leukemia),
+          hasLeukemia: has_leukemia === null || has_leukemia === undefined ? null : Boolean(has_leukemia),
           medicalConditions: medical_conditions || '',
           dietaryNeeds: dietary_needs || '',
           hasPassedAway: Boolean(has_passed_away),
@@ -68,11 +69,8 @@ export const useFetchCatData = (
         setCatData(updatedCatData);
         setLoading(false);
       } catch (error) {
-        if (error instanceof ZodError) {
-          setError(error.message);
-        } else {
-          setError('Error al cargar los datos del gato.');
-        }
+        if (error instanceof ZodError) console.error(error);
+        setError('Los datos de este gato tienen un formato inesperado.');
         setLoading(false);
       }
     };

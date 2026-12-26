@@ -1,12 +1,8 @@
-import {
-	type ChangeEvent,
-	type Ref,
-	forwardRef,
-	useEffect,
-	useState,
-} from "react";
-import styles from "./ImageInput.module.css";
+import { type ChangeEvent, type Ref, forwardRef, useEffect, useState } from "react";
 import { CatIcon } from "@assets/icons/svg/CatIcon";
+import styles from "./ImageInput.module.css";
+
+const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 export const ImageInput = forwardRef(function ImageInput(
 	{
@@ -33,21 +29,15 @@ export const ImageInput = forwardRef(function ImageInput(
 
 	const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
 		const file = event?.target?.files?.[0];
-		if (file) {
-			if (
-				file.type !== "image/jpeg" &&
-				file.type !== "image/png" &&
-				file.type !== "image/webp"
-			) {
-				// Change this to 'image/webp' to only allow WebP images
-				setError("Por favor, sube una imagen en formato WebP.");
-				setPreviewUrl("");
-				onReset();
-				return;
-			}
-			setPreviewUrl(URL.createObjectURL(file));
-			setError("");
+		if (!file) return;
+		if (!ACCEPTED_TYPES.includes(file.type)) {
+			setError("Sube la foto en JPG, PNG o WebP.");
+			setPreviewUrl("");
+			onReset();
+			return;
 		}
+		setPreviewUrl(URL.createObjectURL(file));
+		setError("");
 	};
 
 	const handleResetImage = () => {
@@ -56,39 +46,37 @@ export const ImageInput = forwardRef(function ImageInput(
 		onReset();
 	};
 
-	const renderPreviewImage = () => {
-		if (previewUrl) {
-			return <img src={previewUrl} alt="Vista previa" />;
-		}
-
-		return <CatIcon />;
-	};
-
 	return (
-		<div>
-			<label htmlFor={name}>
-				{label}
-
-				<div className={styles.preview}>{renderPreviewImage()}</div>
-			</label>
-			<div>
-				<div className={styles.fileInput}>
-					<label htmlFor="file">Añadir imagen +</label>
+		<div className={styles.imageInput}>
+			<div className={styles.preview}>
+				{previewUrl ? <img src={previewUrl} alt="Vista previa de la foto" /> : <CatIcon />}
+			</div>
+			<div className={styles.controls}>
+				<span className={styles.label}>{label}</span>
+				<div className={styles.buttons}>
+					<label className={styles.pick} htmlFor={name}>
+						{previewUrl ? "Cambiar foto" : "Añadir foto"}
+					</label>
 					<input
-						id="file"
+						id={name}
+						className={styles.file}
 						type="file"
+						accept={ACCEPTED_TYPES.join(",")}
 						name={name}
 						ref={ref}
 						onChange={handleFileChange}
+						aria-describedby={`${name}-hint`}
 					/>
+					{previewUrl && (
+						<button type="button" className={styles.remove} onClick={handleResetImage}>
+							Quitar
+						</button>
+					)}
 				</div>
-				{previewUrl && (
-					<button type="reset" onClick={handleResetImage}>
-						Borrar
-					</button>
-				)}
+				<p id={`${name}-hint`} className={error ? styles.error : styles.hint}>
+					{error || "JPG, PNG o WebP"}
+				</p>
 			</div>
-			{error && <p>{error}</p>}
 		</div>
 	);
 });

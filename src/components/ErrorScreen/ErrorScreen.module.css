@@ -1,18 +1,39 @@
 .errorScreen {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	gap: var(--space-m);
-	min-height: 100vh;
+	display: grid;
+	justify-items: center;
+	gap: 14px;
+	padding-block: 2rem 3rem;
 	text-align: center;
 }
 
-.errorCode {
-	font-size: var(--font-size-xxl);
-	font-weight: 700;
+.image {
+	width: 160px;
+	height: auto;
 }
 
-.message {
-	padding-bottom: var(--space-m);
+.errorCode {
+	color: var(--color-text-muted);
+	font-size: 0.875rem;
+	font-weight: 800;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.title {
+	font-size: var(--font-size-h2);
+	font-weight: 800;
+	letter-spacing: -0.03em;
+}
+
+.description {
+	max-width: 30rem;
+	color: var(--color-text);
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--space-s);
+	margin-top: 10px;
 }
