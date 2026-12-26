@@ -12,6 +12,7 @@ import MainLayout from "./layouts/MainLayout";
 import { AuthContext } from "@contexts/auth/AuthContext";
 import { ErrorScreen } from "./components/ErrorScreen/ErrorScreen";
 import { VolunteerPage } from "./pages/VolunteerPage/VolunteerPage";
+import { AccessPage } from "./pages/AccessPage/AccessPage";
 
 const ProtectedRoute = () => {
 	const { userData, loading } = useContext(AuthContext);
@@ -67,6 +68,7 @@ function App() {
 				<Route path="voluntariado" element={<VolunteerPage />} />
 
 				<Route path="adopta" element={<AdoptPage />} />
+				<Route path="acceso" element={<AccessPage />} />
 				<Route
 					path="*"
 					element={
