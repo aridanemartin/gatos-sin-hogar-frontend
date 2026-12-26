@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { useState, type ReactNode } from "react";
 import { CatIcon } from "@assets/icons/svg/CatIcon";
 import styles from "./GalleryItem.module.css";
 
@@ -8,8 +8,10 @@ interface GalleryItemProps {
 	src?: unknown;
 	gender?: string;
 	birthDate?: string;
-	/** Detail page; when set the whole card is a link. */
-	href?: string;
+	description?: string;
+	tags?: string[];
+	/** Call to action shown under the details, e.g. an enquiry link. */
+	action?: ReactNode;
 }
 
 const GENDER_LABEL: Record<string, string> = { MALE: "Macho", FEMALE: "Hembra" };
@@ -28,34 +30,42 @@ function ageLabel(birthDate?: string): string | undefined {
 	return years === 1 ? "1 año" : `${years} años`;
 }
 
-export const GalleryItem = ({ name, src, gender, birthDate, href }: GalleryItemProps) => {
+export const GalleryItem = ({
+	name,
+	src,
+	gender,
+	birthDate,
+	description,
+	tags = [],
+	action,
+}: GalleryItemProps) => {
+	// A URL can still fail (e.g. the stored file is gone): fall back to the icon.
+	const [failed, setFailed] = useState(false);
+	const hasPhoto = typeof src === "string" && src !== "" && !failed;
 	const meta = [gender && GENDER_LABEL[gender], ageLabel(birthDate)]
 		.filter(Boolean)
 		.join(" · ");
 
-	const content = (
-		<>
+	return (
+		<article className={styles.card}>
 			<div className={styles.photo}>
-				{typeof src === "string" && src ? (
-					<img src={src} alt="" loading="lazy" />
+				{hasPhoto ? (
+					<img src={src} alt={name} loading="lazy" onError={() => setFailed(true)} />
 				) : (
 					<CatIcon />
 				)}
 			</div>
 			<h3 className={styles.name}>{name}</h3>
 			{meta && <p className={styles.meta}>{meta}</p>}
-		</>
-	);
-
-	return (
-		<article className={styles.card}>
-			{href ? (
-				<Link to={href} className={styles.link}>
-					{content}
-				</Link>
-			) : (
-				content
+			{description && <p className={styles.description}>{description}</p>}
+			{tags.length > 0 && (
+				<ul className={styles.tags}>
+					{tags.map((tag) => (
+						<li key={tag}>{tag}</li>
+					))}
+				</ul>
 			)}
+			{action && <div className={styles.action}>{action}</div>}
 		</article>
 	);
 };

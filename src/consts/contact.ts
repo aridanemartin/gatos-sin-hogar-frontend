@@ -10,6 +10,22 @@ const VOLUNTEER_BODY = [
 	"Qué me gustaría hacer (alimentar colonias, curas, campañas...):",
 ].join("\n");
 
-export const VOLUNTEER_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-	VOLUNTEER_SUBJECT,
-)}&body=${encodeURIComponent(VOLUNTEER_BODY)}`;
+const mailto = (subject: string, body: string) =>
+	`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+export const VOLUNTEER_MAILTO = mailto(VOLUNTEER_SUBJECT, VOLUNTEER_BODY);
+
+/** Adoption enquiry, optionally about one cat. */
+export function adoptionMailto(catName?: string): string {
+	const subject = catName ? `Quiero adoptar a ${catName}` : "Quiero adoptar un gato";
+	const body = [
+		catName
+			? `Hola, me interesa adoptar a ${catName}.`
+			: "Hola, me gustaría adoptar un gato.",
+		"",
+		"Nombre:",
+		"Teléfono:",
+		"Cuéntanos un poco sobre tu casa (piso o casa, otros animales, niños...):",
+	].join("\n");
+	return mailto(subject, body);
+}

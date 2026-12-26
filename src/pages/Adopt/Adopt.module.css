@@ -1,3 +1,40 @@
-.adoptPage {
-	padding-block: var(--space-xl);
+.head {
+	padding-block: 3rem 2rem;
+}
+
+.title {
+	font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
+	font-weight: 800;
+	letter-spacing: -0.035em;
+	line-height: 1.05;
+}
+
+.lead {
+	max-width: 38rem;
+	margin-top: var(--space-s);
+	color: var(--color-text);
+	font-size: var(--font-size-lead);
+}
+
+.list {
+	padding-bottom: 4rem;
+}
+
+.count {
+	margin-bottom: var(--space-m);
+	color: var(--color-text);
+	font-family: var(--font-body);
+	font-size: 0.9375rem;
+	font-weight: 700;
+}
+
+.ask {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--color-ink);
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 0.3em;
+	overflow-wrap: anywhere;
 }
