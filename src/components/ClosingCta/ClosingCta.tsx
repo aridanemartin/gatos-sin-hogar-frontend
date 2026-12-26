@@ -6,12 +6,10 @@ interface ClosingCtaProps {
 	title: string;
 	/** The call to action, usually a primary <Button>. */
 	action: ReactNode;
-	/** "dark" renders a full-width ink band. */
-	tone?: "light" | "dark";
 }
 
-export const ClosingCta = ({ title, action, tone = "light" }: ClosingCtaProps) => (
-	<section className={tone === "dark" ? styles.dark : undefined}>
+export const ClosingCta = ({ title, action }: ClosingCtaProps) => (
+	<section>
 		<div className={`${layout.wrap} ${styles.cta}`}>
 			<h2 className={styles.title}>{title}</h2>
 			{action}

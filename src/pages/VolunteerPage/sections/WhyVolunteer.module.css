@@ -1,0 +1,34 @@
+.why {
+	display: grid;
+	gap: var(--space-m);
+	padding-block: 3.5rem;
+}
+
+.heading {
+	font-size: var(--font-size-h2);
+	font-weight: 800;
+	letter-spacing: -0.03em;
+}
+
+.body {
+	display: grid;
+	justify-items: start;
+	gap: var(--space-m);
+
+	& p {
+		color: var(--color-text);
+		font-size: clamp(1.15rem, 1rem + 0.8vw, 1.5rem);
+		line-height: 1.5;
+	}
+
+	& strong {
+		color: var(--color-ink);
+	}
+}
+
+@media (min-width: 768px) {
+	.why {
+		grid-template-columns: 5fr 7fr;
+		gap: 4rem;
+	}
+}

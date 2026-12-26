@@ -13,8 +13,3 @@
 	font-weight: 800;
 	letter-spacing: -0.02em;
 }
-
-.dark {
-	background-color: var(--color-ink-deep);
-	color: var(--color-white);
-}

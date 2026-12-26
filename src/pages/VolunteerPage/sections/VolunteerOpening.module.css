@@ -1,0 +1,44 @@
+.opening {
+	/* Dark band that runs behind the top half of the photo. */
+	background: linear-gradient(
+		var(--color-ink-deep) 0,
+		var(--color-ink-deep) calc(100% - 12rem),
+		var(--color-white) calc(100% - 12rem)
+	);
+	color: var(--color-white);
+}
+
+.text {
+	padding-block: 3.5rem 2.5rem;
+}
+
+.eyebrow {
+	color: var(--color-accent);
+	font-size: 0.9375rem;
+	font-weight: 700;
+}
+
+.title {
+	margin-top: var(--space-s);
+	font-size: var(--font-size-display);
+	font-weight: 800;
+	letter-spacing: -0.035em;
+	line-height: 1.02;
+}
+
+.second {
+	display: block;
+	color: var(--color-on-dark);
+}
+
+.third {
+	display: block;
+	color: var(--color-accent);
+	font-style: normal;
+}
+
+.photo {
+	display: block;
+	width: 100%;
+	height: auto;
+}

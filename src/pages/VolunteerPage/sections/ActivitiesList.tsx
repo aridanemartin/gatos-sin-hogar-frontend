@@ -1,7 +1,15 @@
 import layout from "@styles/layout.module.css";
 import styles from "./ActivitiesList.module.css";
 
-const ACTIVITIES = [
+interface Activity {
+	title: string;
+	text: string;
+	/** Optional photo; without one the block is text only. */
+	image?: { src: string; alt: string };
+}
+
+// Add an `image` to an activity once the association has a photo of it.
+const ACTIVITIES: Activity[] = [
 	{
 		title: "Alimentación de las colonias",
 		text: "Ayuda a alimentar a los gatos callejeros proporcionándoles comida en los puntos de alimentación establecidos. Garantizamos su bienestar y controlamos su estado de salud.",
@@ -23,12 +31,25 @@ export const ActivitiesList = () => (
 		</h2>
 		<ol className={styles.list}>
 			{ACTIVITIES.map((activity, index) => (
-				<li key={activity.title} className={styles.item}>
-					<h3 className={styles.title}>
-						<span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-						{activity.title}
-					</h3>
-					<p className={styles.text}>{activity.text}</p>
+				<li
+					key={activity.title}
+					className={activity.image ? `${styles.item} ${styles.withImage}` : styles.item}
+				>
+					{activity.image && (
+						<img
+							className={styles.image}
+							src={activity.image.src}
+							alt={activity.image.alt}
+							loading="lazy"
+						/>
+					)}
+					<div>
+						<h3 className={styles.title}>
+							<span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+							{activity.title}
+						</h3>
+						<p className={styles.text}>{activity.text}</p>
+					</div>
 				</li>
 			))}
 		</ol>
