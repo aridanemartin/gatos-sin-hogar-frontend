@@ -10,7 +10,7 @@ export const HomePage = () => (
 		<Hero />
 		<MissionStrip />
 		<AboutUs />
-		<TestimonialsSlider slides={slides} />
+		<TestimonialsSlider slides={slides} fullBleed />
 		<ClosingCta />
 	</>
 );

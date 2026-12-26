@@ -13,11 +13,12 @@ interface SiteHeaderProps {
 export const SiteHeader = ({ overlay }: SiteHeaderProps) => {
 	const [menuOpen, setMenuOpen] = useState(false);
 	const menuButtonRef = useRef<HTMLButtonElement>(null);
-	const { pathname } = useLocation();
+	// `key` changes on every navigation, including links to the current page.
+	const { key: locationKey } = useLocation();
 
 	useEffect(() => {
 		setMenuOpen(false);
-	}, [pathname]);
+	}, [locationKey]);
 
 	useEffect(() => {
 		if (!menuOpen) return;

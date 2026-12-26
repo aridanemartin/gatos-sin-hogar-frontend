@@ -1,7 +1,14 @@
-.section {
+.band {
 	padding-block: 4rem;
 	background-color: var(--color-surface-soft);
+}
 
+.contained {
+	padding-block: var(--space-l);
+}
+
+.band,
+.contained {
 	/* Swiper's bullets sit under the slide; make them 44px targets. */
 	& :global(.swiper) {
 		padding-bottom: 3.5rem;

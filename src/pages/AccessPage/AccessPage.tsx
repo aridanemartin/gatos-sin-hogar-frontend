@@ -18,23 +18,30 @@ export const AccessPage = () => {
 	const { setUserData } = useContext(AuthContext);
 	const { toastError } = UseToast();
 
+	const loginFailed = () => toastError("No se pudo iniciar sesión. Inténtalo de nuevo.");
+
 	const handleLogin = async ({ credential }: CredentialResponse) => {
-		const res = await fetch(`${API}/auth/google`, {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			credentials: "include",
-			body: JSON.stringify({ token: credential }),
-		});
+		if (!credential) return loginFailed();
 
-		if (!res.ok) {
-			toastError("No se pudo iniciar sesión. Inténtalo de nuevo.");
-			return;
+		try {
+			const res = await fetch(`${API}/auth/google`, {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				credentials: "include",
+				body: JSON.stringify({ token: credential }),
+			});
+			if (!res.ok) return loginFailed();
+
+			// Refresh the session so protected routes see the new user.
+			const me = await fetch(`${API}/auth/me`, { credentials: "include" });
+			const data = me.ok ? await me.json() : null;
+			if (!data?.user) return loginFailed();
+
+			setUserData(data);
+			navigate("/dashboard/gatos/create");
+		} catch {
+			loginFailed();
 		}
-
-		// Refresh the session so protected routes see the new user.
-		const me = await fetch(`${API}/auth/me`, { credentials: "include" });
-		setUserData(await me.json());
-		navigate("/dashboard/gatos/create");
 	};
 
 	return (

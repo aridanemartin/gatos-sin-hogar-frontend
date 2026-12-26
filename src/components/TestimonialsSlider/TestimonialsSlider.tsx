@@ -9,11 +9,16 @@ import styles from "./TestimonialsSlider.module.css";
 
 interface TestimonialsSliderProps {
 	slides: Testimonial[];
+	/** Full-width tinted band with its own page container (pages without one, e.g. home). */
+	fullBleed?: boolean;
 }
 
-export const TestimonialsSlider = ({ slides }: TestimonialsSliderProps) => (
-	<section className={styles.section} aria-label="Testimonios de voluntarios">
-		<div className={layout.wrap}>
+export const TestimonialsSlider = ({ slides, fullBleed = false }: TestimonialsSliderProps) => (
+	<section
+		className={fullBleed ? styles.band : styles.contained}
+		aria-label="Testimonios de voluntarios"
+	>
+		<div className={fullBleed ? layout.wrap : undefined}>
 			<Swiper
 				modules={[Pagination, A11y]}
 				pagination={{ clickable: true }}
