@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { INSTAGRAM_URL } from "@consts/contact";
 import layout from "@styles/layout.module.css";
 import { NAV_LINKS } from "../navLinks";
 import styles from "./SiteFooter.module.css";
@@ -16,7 +17,7 @@ export const SiteFooter = () => {
 							</li>
 						))}
 						<li>
-							<a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+							<a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
 								Instagram
 							</a>
 						</li>

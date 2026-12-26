@@ -1,0 +1,164 @@
+.band {
+	padding-block: 3.5rem;
+	background-color: var(--color-ink-deep);
+	color: var(--color-white);
+}
+
+.bandGrid {
+	display: grid;
+	gap: var(--space-l);
+	align-items: center;
+}
+
+.bandText {
+	display: grid;
+	gap: var(--space-m);
+}
+
+.eyebrow {
+	color: var(--color-accent);
+	font-size: 0.8125rem;
+	font-weight: 800;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.title {
+	font-size: var(--font-size-h2);
+	font-weight: 800;
+	letter-spacing: -0.03em;
+	line-height: 1.02;
+}
+
+.lead {
+	max-width: 60ch;
+	color: var(--color-on-dark);
+	font-size: var(--font-size-lead);
+}
+
+.steps {
+	display: grid;
+	gap: var(--space-xs);
+	padding-left: 1.25rem;
+	color: var(--color-on-dark);
+	list-style: decimal;
+
+	& li::marker {
+		color: var(--color-accent);
+		font-weight: 800;
+	}
+}
+
+/* The Teaming box: logo, amount and the way out to Teaming. */
+.card {
+	display: grid;
+	justify-items: start;
+	gap: var(--space-s);
+	padding: var(--space-l);
+	border: 2px solid rgb(255 255 255 / 0.2);
+}
+
+.logo {
+	width: 132px;
+	height: auto;
+	color: var(--color-white);
+}
+
+.amount {
+	color: var(--color-accent);
+	font-family: var(--font-heading);
+	font-size: clamp(3rem, 2.2rem + 3vw, 4.5rem);
+	font-weight: 800;
+	line-height: 1;
+
+	& span {
+		color: var(--color-on-dark);
+		font-size: 1.125rem;
+		font-weight: 600;
+	}
+}
+
+.since,
+.url {
+	color: var(--color-on-dark);
+	font-size: 0.875rem;
+}
+
+.oneOff {
+	display: grid;
+	gap: var(--space-l);
+	padding-block: 3.5rem 4rem;
+}
+
+.h2 {
+	font-size: var(--font-size-h3);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+}
+
+.intro {
+	margin-top: var(--space-xs);
+	color: var(--color-text);
+	font-size: var(--font-size-lead);
+}
+
+.rows {
+	margin-top: var(--space-m);
+	border-top: 2px solid var(--color-ink);
+}
+
+.row {
+	display: grid;
+	gap: 6px;
+	padding-block: 1.25rem;
+	border-bottom: 1px solid var(--color-border);
+
+	& h3 {
+		font-size: 1.25rem;
+		font-weight: 800;
+	}
+
+	& p {
+		color: var(--color-text);
+	}
+}
+
+.instagram {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-s) var(--space-m);
+	margin-top: var(--space-l);
+
+	& p {
+		color: var(--color-text);
+		font-size: 0.875rem;
+	}
+}
+
+.figure {
+	& img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	& figcaption {
+		margin-top: var(--space-xs);
+		color: var(--color-text);
+		font-size: 0.875rem;
+	}
+}
+
+@media (min-width: 768px) {
+	.bandGrid {
+		grid-template-columns: 3fr 2fr;
+		gap: 4rem;
+	}
+
+	.oneOff {
+		grid-template-columns: 7fr 5fr;
+		gap: 4rem;
+		align-items: center;
+	}
+}

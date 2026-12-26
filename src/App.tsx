@@ -8,6 +8,7 @@ import { DashboardHome } from "./pages/DashboardPage/DashboardHome/DashboardHome
 import { TaskEditPage } from "./pages/DashboardPage/TaskEditPage/TaskEditPage";
 import { HomePage } from "./pages/HomePage/HomePage";
 import { AdoptPage } from "./pages/Adopt/Adopt";
+import { DonatePage } from "./pages/DonatePage/DonatePage";
 import { CatEditFormContextProvider } from "@contexts/CatFormContext";
 import MainLayout from "./layouts/MainLayout";
 import { AuthContext } from "@contexts/auth/AuthContext";
@@ -61,6 +62,7 @@ function App() {
 				<Route path="voluntariado" element={<VolunteerPage />} />
 
 				<Route path="adopta" element={<AdoptPage />} />
+				<Route path="dona" element={<DonatePage />} />
 				<Route path="acceso" element={<AccessPage />} />
 				<Route
 					path="*"

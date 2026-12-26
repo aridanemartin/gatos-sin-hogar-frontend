@@ -5,7 +5,7 @@ import { DashboardHeader } from "./DashboardHeader/DashboardHeader";
 import { SiteFooter } from "./SiteFooter/SiteFooter";
 import styles from "./MainLayout.module.css";
 
-const FULL_BLEED_PATHS = ["/", "/voluntariado", "/adopta"];
+const FULL_BLEED_PATHS = ["/", "/voluntariado", "/adopta", "/dona"];
 
 const MainLayout = () => {
 	// Pages that start with a full-bleed hero manage their own width.

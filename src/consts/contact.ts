@@ -29,3 +29,12 @@ export function adoptionMailto(catName?: string): string {
 	].join("\n");
 	return mailto(subject, body);
 }
+
+/** The association's group on Teaming (1 € a month micro-donations). */
+export const TEAMING_URL = "https://www.teaming.net/gatossinhogargc";
+
+// Placeholder until the association confirms its Instagram account.
+export const INSTAGRAM_HANDLE = "";
+export const INSTAGRAM_URL = INSTAGRAM_HANDLE
+	? `https://www.instagram.com/${INSTAGRAM_HANDLE}/`
+	: "https://www.instagram.com/";
