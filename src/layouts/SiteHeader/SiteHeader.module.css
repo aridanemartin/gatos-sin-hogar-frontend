@@ -1,0 +1,140 @@
+.header {
+	position: relative;
+	z-index: 10;
+}
+
+.solid {
+	background-color: var(--color-white);
+	border-bottom: 1px solid var(--color-border);
+	color: var(--color-ink);
+}
+
+/* Laid over the home hero: white text, inverted (white) logo. */
+.overlay {
+	position: absolute;
+	inset: 0 0 auto 0;
+	color: var(--color-white);
+
+	& .brand img {
+		filter: invert(1);
+	}
+}
+
+.bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-m);
+	padding-block: var(--space-s);
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	color: inherit;
+	font-family: var(--font-heading);
+	font-size: 0.9375rem;
+	font-weight: 800;
+	line-height: 1.1;
+	text-decoration: none;
+
+	& img {
+		width: auto;
+		height: 44px;
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 4px;
+	}
+}
+
+.menuButton {
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0 14px;
+	border: 1px solid currentColor;
+	border-radius: var(--radius-control);
+	background: none;
+	color: inherit;
+	font-weight: 700;
+	font-size: 0.875rem;
+
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+}
+
+/* Mobile: collapsed panel below the bar. */
+.nav {
+	display: none;
+	flex-basis: 100%;
+	border-radius: var(--radius-control);
+	background-color: var(--color-ink-deep);
+	color: var(--color-white);
+
+	& ul {
+		display: grid;
+		padding-block: var(--space-xs);
+	}
+}
+
+.navOpen {
+	display: block;
+}
+
+.navLink {
+	display: flex;
+	align-items: center;
+	min-height: 48px;
+	padding-inline: var(--space-m);
+	color: inherit;
+	font-weight: 600;
+	text-decoration: none;
+
+	&[aria-current="page"] {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.4em;
+	}
+
+	&:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.4em;
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: -2px;
+	}
+}
+
+@media (min-width: 768px) {
+	.bar {
+		flex-wrap: nowrap;
+	}
+
+	.menuButton {
+		display: none;
+	}
+
+	.nav {
+		display: block;
+		flex-basis: auto;
+		background: none;
+		color: inherit;
+
+		& ul {
+			display: flex;
+			gap: var(--space-m);
+			padding: 0;
+		}
+	}
+
+	.navLink {
+		padding-inline: var(--space-xs);
+	}
+}

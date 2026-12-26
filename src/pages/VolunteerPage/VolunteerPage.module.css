@@ -25,7 +25,7 @@
 	text-align: center;
 
 	& p {
-		width: 30ch;
+		max-width: 30ch;
 		color: var(--color-text);
 		font-size: var(--font-size-m);
 		line-height: 2rem;

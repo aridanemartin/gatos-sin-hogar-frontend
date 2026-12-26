@@ -1,51 +1,13 @@
-.nav {
+.page {
 	display: flex;
-	justify-content: space-between;
-	padding: var(--space-m);
-	border-bottom: 1px solid var(--color-primary);
-}
+	flex-direction: column;
+	min-height: 100vh;
 
-.navLinks {
-	display: flex;
-	align-items: center;
-	gap: 4rem;
-
-	& ul {
-		display: flex;
-		gap: 4rem;
-	}
-
-	& a {
-		color: var(--color-primary);
-		text-decoration: none;
+	& > main {
+		flex: 1;
 	}
 }
 
 .content {
-	min-height: calc(100vh - 10rem);
-	max-width: var(--content-max-width);
-	margin: 0 auto;
-}
-
-.footer {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	gap: var(--space-m);
-	height: 10rem;
-	background-color: var(--color-primary);
-}
-
-.socials {
-	display: flex;
-	gap: var(--space-m);
-
-	& a {
-		filter: invert(1);
-	}
-}
-
-.copy {
-	color: var(--color-white);
+	padding-block: var(--space-l);
 }

@@ -22,7 +22,7 @@
 
     /* Paths */
     "paths": {
-      "@sass/*": ["./src/styles/sass/*"],
+      "@styles/*": ["./src/styles/*"],
       "@components/*": ["./src/components/*"],
       "@hooks/*": ["./src/hooks/*"],
       "@helpers/*": ["./src/helpers/*"],

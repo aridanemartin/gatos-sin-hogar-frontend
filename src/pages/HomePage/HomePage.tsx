@@ -4,7 +4,7 @@ import { slides } from "@components/TestimonialsSlider/testimonialData";
 import { Button } from "@components/Button/Button";
 import { SideImageText } from "@components/SideImageText/SideImageText";
 import { TwoColumnsLayout } from "@components/TwoColumnsLayout/TwoColumnsLayout";
-import portadaImgSrc from "@assets/pictures/mirandaPortada.webp";
+import portadaImgSrc from "@assets/pictures/heroGatoNaranja.webp";
 
 export const HomePage = () => {
 	return (
@@ -12,7 +12,7 @@ export const HomePage = () => {
 			<SideImageText
 				className={styles.hero}
 				imageSrc={portadaImgSrc}
-				imageAlt="Volunteer"
+				imageAlt="Gato naranja caminando en un patio"
 				imagePosition="right"
 				roundedImage
 			>
