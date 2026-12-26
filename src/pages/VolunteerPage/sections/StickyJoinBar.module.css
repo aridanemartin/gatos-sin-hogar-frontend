@@ -1,0 +1,18 @@
+.bar {
+	position: sticky;
+	bottom: 0;
+	z-index: 5;
+	padding: var(--space-s) var(--gutter);
+	border-top: 1px solid var(--color-border);
+	background-color: var(--color-white);
+}
+
+.button {
+	width: 100%;
+}
+
+@media (min-width: 768px) {
+	.bar {
+		display: none;
+	}
+}

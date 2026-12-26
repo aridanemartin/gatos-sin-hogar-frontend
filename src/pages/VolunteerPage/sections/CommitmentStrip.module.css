@@ -1,0 +1,22 @@
+.strip {
+	background-color: var(--color-accent);
+	color: var(--color-ink);
+}
+
+.text {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px var(--space-m);
+	padding-block: 28px;
+	font-size: var(--font-size-lead);
+	font-weight: 600;
+
+	& strong {
+		font-family: var(--font-heading);
+		font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+		font-weight: 800;
+		letter-spacing: -0.03em;
+		line-height: 1;
+	}
+}

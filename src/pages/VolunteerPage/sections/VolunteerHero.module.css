@@ -1,0 +1,60 @@
+.hero {
+	position: relative;
+	display: grid;
+	align-items: end;
+	min-height: 560px;
+	color: var(--color-white);
+	background-color: var(--color-ink-deep);
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			180deg,
+			rgb(20 20 32 / 0.15) 0,
+			rgb(20 20 32 / 0.3) 100px,
+			rgb(20 20 32 / 0.88) 200px,
+			rgb(20 20 32 / 0.92) 100%
+		);
+	}
+}
+
+.image {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 60% 40%;
+}
+
+.content {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	justify-items: start;
+	gap: var(--space-s);
+	padding-block: 200px var(--space-xl);
+}
+
+.eyebrow {
+	color: var(--color-accent);
+	font-size: 0.9375rem;
+	font-weight: 700;
+}
+
+.title {
+	max-width: 18ch;
+	font-size: clamp(2.25rem, 1.5rem + 3.6vw, 4.25rem);
+	font-weight: 800;
+	letter-spacing: -0.035em;
+	line-height: 1.05;
+}
+
+.lead {
+	max-width: 34rem;
+	margin-bottom: var(--space-s);
+	color: var(--color-on-photo);
+	font-size: var(--font-size-lead);
+}

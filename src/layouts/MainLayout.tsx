@@ -4,14 +4,18 @@ import { SiteHeader } from "./SiteHeader/SiteHeader";
 import { SiteFooter } from "./SiteFooter/SiteFooter";
 import styles from "./MainLayout.module.css";
 
+const FULL_BLEED_PATHS = ["/", "/voluntariado"];
+
 const MainLayout = () => {
-	// The home page starts with a full-bleed hero, so it manages its own width.
-	const isHome = useLocation().pathname === "/";
+	// Pages that start with a full-bleed hero manage their own width.
+	const { pathname } = useLocation();
+	const isHome = pathname === "/";
+	const isFullBleed = FULL_BLEED_PATHS.includes(pathname);
 
 	return (
 		<div className={styles.page}>
 			<SiteHeader overlay={isHome} />
-			<main className={isHome ? undefined : `${layout.wrap} ${styles.content}`}>
+			<main className={isFullBleed ? undefined : `${layout.wrap} ${styles.content}`}>
 				<Outlet />
 			</main>
 			<SiteFooter />
