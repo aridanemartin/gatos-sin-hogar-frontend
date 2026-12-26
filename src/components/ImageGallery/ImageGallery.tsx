@@ -1,6 +1,5 @@
 import { GalleryItem } from '@components/GalleryItem/GalleryItem';
 import styles from './ImageGallery.module.css';
-import { useNavigate } from 'react-router';
 import { ArrowRightIcon } from '@assets/icons/svg/ArrowRightIcon';
 import { ArrowLeftIcon } from '@assets/icons/svg/ArrowLeftIcon';
 
@@ -21,6 +20,8 @@ interface ProfileCardProps {
   picture: string;
   name: string;
   src: string;
+  gender?: string;
+  birth_date?: string;
 }
 
 export const ImageGallery = ({
@@ -29,14 +30,9 @@ export const ImageGallery = ({
   fetchPrevPage,
   pagination
 }: ImageGalleryProps<ProfileCardProps>) => {
-  const navigate = useNavigate();
   const { totalPages, currentPage } = pagination;
   const isLastPage = currentPage === totalPages;
   const isFirstPage = currentPage === 1;
-
-  const handleNavigate = (id: string) => {
-    navigate(`/gatos/${id}`);
-  };
 
   return (
     <>
@@ -44,11 +40,12 @@ export const ImageGallery = ({
         {items.map((item) => {
           return (
             <GalleryItem
-              id={item.id}
               key={item.id}
               name={item.name}
               src={item.picture}
-              onClick={() => handleNavigate(item.id)}
+              gender={item.gender}
+              birthDate={item.birth_date}
+              href={`/gatos/${item.id}`}
             />
           );
         })}

@@ -33,6 +33,8 @@ export const DateInput = forwardRef(function DateInput(
       <label className={field.label} htmlFor={name}>{label}</label>
       <input
         id={name}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${name}-error` : undefined}
         className={field.control}
         name={name}
         onChange={handleChange}
@@ -41,7 +43,11 @@ export const DateInput = forwardRef(function DateInput(
         value={value}
         max={maxDate}
       />
-      {error && <p className={field.error}>Inserte una fecha</p>}
+      {error && (
+        <p id={`${name}-error`} className={field.error}>
+          Inserte una fecha
+        </p>
+      )}
     </div>
   );
 });

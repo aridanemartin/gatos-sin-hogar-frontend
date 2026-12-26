@@ -40,6 +40,8 @@ export const TextAreaInput = forwardRef(function TextAreaInput(
       <label className={field.label} htmlFor={name}>{label}</label>
       <textarea
         id={name}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${name}-error` : undefined}
         className={`${field.control} ${styles.textarea}`}
         name={name}
         ref={ref}
@@ -48,7 +50,11 @@ export const TextAreaInput = forwardRef(function TextAreaInput(
         onChange={handleChange}
         style={{ height: `calc(${numberOfRows * 1.5}rem + 2 * var(--space-m) + 2px)` }}
       />
-      {error && <p className={field.error}>{error}</p>}
+      {error && (
+        <p id={`${name}-error`} className={field.error}>
+          {error}
+        </p>
+      )}
     </div>
   );
 });

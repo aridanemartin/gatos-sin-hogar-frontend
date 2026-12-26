@@ -39,6 +39,8 @@ export const TextInput = forwardRef(function TextInput(
       <label className={field.label} htmlFor={name}>{label}</label>
       <input
         id={name}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${name}-error` : undefined}
         className={field.control}
         name={name}
         onChange={handleChange}
@@ -46,7 +48,11 @@ export const TextInput = forwardRef(function TextInput(
         placeholder={placeholder}
         value={value}
       />
-      {error && <p className={field.error}>{error}</p>}
+      {error && (
+        <p id={`${name}-error`} className={field.error}>
+          {error}
+        </p>
+      )}
     </div>
   );
 });

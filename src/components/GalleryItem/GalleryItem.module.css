@@ -1,39 +1,50 @@
-.galleryItem {
-	position: relative;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	width: 100%;
-	height: 300px;
-	background-color: var(--color-border);
+.card {
+	min-width: 0;
+}
+
+.link {
+	display: block;
+	color: inherit;
+	text-decoration: none;
+
+	&:hover .name {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--color-ink);
+		outline-offset: 4px;
+	}
+}
+
+.photo {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 1;
+	overflow: hidden;
+	background-color: var(--color-surface-soft);
+
+	& img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
 
 	& svg {
+		width: 40%;
+		height: auto;
 		opacity: 0.3;
 	}
 }
 
-.clickable {
-	cursor: pointer;
-}
-
-.image {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	object-position: 80% 0;
-}
-
-.overlay {
-	position: absolute;
-	inset: 0;
-	background: linear-gradient(180deg, transparent 52.13%, rgb(0 0 0 / 0.75) 90.75%);
-}
-
-.title {
-	position: absolute;
-	bottom: var(--space-m);
-	left: var(--space-m);
-	color: var(--color-white);
-	font-size: 1.4rem;
+.name {
+	margin-top: var(--space-s);
+	font-size: 1.125rem;
 	font-weight: 700;
+}
+
+.meta {
+	color: var(--color-text);
+	font-size: 0.875rem;
 }
