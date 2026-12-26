@@ -27,3 +27,4 @@ examples/
 
 .env.development
 .env.production
+.superpowers/
