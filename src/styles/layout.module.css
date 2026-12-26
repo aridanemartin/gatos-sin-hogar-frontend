@@ -1,0 +1,5 @@
+/* Shared page container: centred, max content width, side gutters. */
+.wrap {
+	width: min(100% - 2 * var(--gutter), var(--content-max-width));
+	margin-inline: auto;
+}

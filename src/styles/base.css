@@ -64,4 +64,6 @@ body {
 /* Third-party overrides (via their own custom properties, so load order does not matter) */
 :root {
 	--swiper-navigation-color: var(--color-text);
+	--swiper-pagination-color: var(--color-ink);
+	--swiper-pagination-bullet-inactive-color: var(--color-text-muted);
 }

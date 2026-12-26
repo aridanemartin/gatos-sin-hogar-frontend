@@ -9,7 +9,14 @@
  */
 :root {
 	/* Colours */
-	--color-primary: #29293b;
+	--color-ink: #29293b;
+	--color-ink-deep: #1d1d2b;
+	--color-primary: var(--color-ink);
+	--color-accent: #f2b134;
+	--color-surface-soft: #f4f4f7;
+	--color-on-dark: #c9c8da;
+	--color-on-photo: #ececf3;
+	--color-danger: #a3361f;
 	--color-text: #444360;
 	--color-text-muted: #7b7a92;
 	--color-border: #d9d9d9;
@@ -28,6 +35,11 @@
 	--font-size-xl: 2rem;
 	--font-size-xxl: 2.5rem;
 
+	--font-size-lead: 1.125rem;
+	--font-size-h3: clamp(1.4rem, 1.1rem + 1.4vw, 2.1rem);
+	--font-size-h2: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+	--font-size-display: clamp(2.5rem, 1.6rem + 4.4vw, 5rem);
+
 	--line-height-base: 1.5;
 
 	/* Spacing */
@@ -38,6 +50,7 @@
 	--space-xl: 3rem;
 
 	/* Radii */
+	--radius-control: 6px;
 	--radius-s: 0.5rem;
 	--radius-m: 0.75rem;
 	--radius-l: 1.5rem;
@@ -45,4 +58,11 @@
 
 	/* Layout */
 	--content-max-width: 1200px;
+	--gutter: 1rem;
+}
+
+@media (min-width: 768px) {
+	:root {
+		--gutter: 2rem;
+	}
 }
