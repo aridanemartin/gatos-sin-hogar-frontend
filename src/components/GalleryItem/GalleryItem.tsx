@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { CatIcon } from "@assets/icons/svg/CatIcon";
 import { catMeta } from "@helpers/catLabels";
 import styles from "./GalleryItem.module.css";
@@ -11,6 +12,8 @@ interface GalleryItemProps {
 	birthDate?: string;
 	description?: string;
 	tags?: string[];
+	/** Makes the photo and name link to the cat's profile page. */
+	to?: string;
 	/** Call to action shown under the details, e.g. an enquiry link. */
 	action?: ReactNode;
 }
@@ -22,6 +25,7 @@ export const GalleryItem = ({
 	birthDate,
 	description,
 	tags = [],
+	to,
 	action,
 }: GalleryItemProps) => {
 	// A URL can still fail (e.g. the stored file is gone): fall back to the icon.
@@ -29,16 +33,34 @@ export const GalleryItem = ({
 	const hasPhoto = typeof src === "string" && src !== "" && !failed;
 	const meta = catMeta(gender, birthDate);
 
+	const photo = (
+		<div className={styles.photo}>
+			{hasPhoto ? (
+				<img src={src} alt={name} loading="lazy" onError={() => setFailed(true)} />
+			) : (
+				<CatIcon />
+			)}
+		</div>
+	);
+
 	return (
 		<article className={styles.card}>
-			<div className={styles.photo}>
-				{hasPhoto ? (
-					<img src={src} alt={name} loading="lazy" onError={() => setFailed(true)} />
+			{to ? (
+				<Link to={to} className={styles.photoLink} tabIndex={-1} aria-hidden="true">
+					{photo}
+				</Link>
+			) : (
+				photo
+			)}
+			<h3 className={styles.name}>
+				{to ? (
+					<Link to={to} className={styles.nameLink}>
+						{name}
+					</Link>
 				) : (
-					<CatIcon />
+					name
 				)}
-			</div>
-			<h3 className={styles.name}>{name}</h3>
+			</h3>
 			{meta && <p className={styles.meta}>{meta}</p>}
 			{description && <p className={styles.description}>{description}</p>}
 			{tags.length > 0 && (

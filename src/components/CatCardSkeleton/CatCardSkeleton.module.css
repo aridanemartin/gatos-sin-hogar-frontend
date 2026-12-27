@@ -1,0 +1,85 @@
+.card {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.shimmer {
+	background-color: var(--color-surface-soft);
+	background-image: linear-gradient(
+		90deg,
+		rgb(255 255 255 / 0) 0%,
+		rgb(255 255 255 / 0.65) 50%,
+		rgb(255 255 255 / 0) 100%
+	);
+	background-size: 200% 100%;
+	animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+	from {
+		background-position: 200% 0;
+	}
+	to {
+		background-position: -200% 0;
+	}
+}
+
+.photo {
+	aspect-ratio: 4 / 5;
+}
+
+.line {
+	height: 0.875rem;
+}
+
+.name {
+	width: 60%;
+	height: 1.25rem;
+	margin-top: var(--space-s);
+}
+
+.meta {
+	width: 40%;
+	margin-top: 8px;
+}
+
+.description {
+	display: grid;
+	gap: 6px;
+	margin-top: 8px;
+}
+
+.short {
+	width: 75%;
+}
+
+.tags {
+	display: flex;
+	gap: 6px;
+	margin-top: 10px;
+}
+
+.chip {
+	width: 4.5rem;
+	height: 1.5rem;
+}
+
+.action {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	margin-top: auto;
+	padding-top: var(--space-s);
+}
+
+.cta {
+	width: 55%;
+	height: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.shimmer {
+		animation: none;
+	}
+}

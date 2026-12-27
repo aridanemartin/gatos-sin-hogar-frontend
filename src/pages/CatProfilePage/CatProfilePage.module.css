@@ -1,0 +1,193 @@
+.page {
+	padding-block: var(--space-m) 4rem;
+}
+
+.message {
+	padding-block: var(--space-xl);
+	color: var(--color-text);
+	font-size: var(--font-size-lead);
+}
+
+.crumb {
+	margin-bottom: var(--space-l);
+
+	& a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		color: var(--color-ink);
+		font-weight: 700;
+		text-decoration: underline;
+		text-underline-offset: 0.3em;
+	}
+
+	& a:focus-visible {
+		outline: 2px solid var(--color-ink);
+		outline-offset: 3px;
+	}
+}
+
+.layout {
+	display: grid;
+	gap: var(--space-l);
+}
+
+.photo {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 4 / 5;
+	overflow: hidden;
+	background-color: var(--color-surface-soft);
+
+	& img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	& svg {
+		width: 40%;
+		height: auto;
+		opacity: 0.3;
+	}
+}
+
+.info {
+	min-width: 0;
+}
+
+.name {
+	font-size: var(--font-size-h2);
+	font-weight: 800;
+	letter-spacing: -0.03em;
+	line-height: 1.05;
+	overflow-wrap: anywhere;
+}
+
+.meta {
+	margin-top: var(--space-xs);
+	color: var(--color-text);
+	font-size: var(--font-size-lead);
+}
+
+.tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: var(--space-m);
+
+	& li {
+		padding: 3px 8px;
+		background-color: var(--color-surface-soft);
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+	}
+}
+
+.block {
+	margin-top: var(--space-l);
+
+	& h2 {
+		margin-bottom: 6px;
+		color: var(--color-text-muted);
+		font-family: var(--font-body);
+		font-size: 0.8125rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	& p {
+		color: var(--color-text);
+		font-size: 1.0625rem;
+		white-space: pre-line;
+	}
+}
+
+.action {
+	margin-top: var(--space-l);
+}
+
+.availability {
+	color: var(--color-text);
+	font-size: var(--font-size-lead);
+}
+
+.internal {
+	display: grid;
+	gap: var(--space-l);
+	margin-top: var(--space-xl);
+	padding: var(--space-l);
+	background-color: var(--color-surface-soft);
+	border-top: 4px solid var(--color-accent);
+}
+
+.internalHead {
+	display: grid;
+	gap: 4px;
+
+	& h2 {
+		font-size: var(--font-size-l);
+		font-weight: 800;
+		letter-spacing: -0.01em;
+	}
+
+	& p {
+		color: var(--color-text-muted);
+		font-size: 0.9375rem;
+	}
+}
+
+.facts {
+	display: grid;
+	gap: var(--space-m);
+
+	& div {
+		display: grid;
+		gap: 2px;
+	}
+
+	& dt {
+		color: var(--color-text-muted);
+		font-size: 0.8125rem;
+		font-weight: 700;
+		letter-spacing: 0.03em;
+		text-transform: uppercase;
+	}
+
+	& dd {
+		color: var(--color-text);
+		overflow-wrap: anywhere;
+		white-space: pre-line;
+	}
+}
+
+.clinicDetails {
+	display: grid;
+	gap: 2px;
+	margin-top: 4px;
+	color: var(--color-text-muted);
+	font-size: 0.875rem;
+}
+
+.internalActions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-s);
+}
+
+@media (min-width: 768px) {
+	.layout {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: var(--space-xl);
+		align-items: start;
+	}
+
+	.photo {
+		aspect-ratio: 3 / 4;
+	}
+
+	.facts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
